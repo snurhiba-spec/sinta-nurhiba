@@ -1,0 +1,3118 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Gilang & Sinta — 21 Agustus 2027</title>
+
+  <!-- Google Fonts: Great Vibes, Amiri, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. KONFIGURASI PALET WARNA DEEP BOTTLE GREEN, MAROON, & VINTAGE CREAM
+       ========================================================================== */
+    :root {
+      --bg-deepest: #040E07;
+      --bg-bottle: #07170C;
+      --emerald-dark: #14331E;
+      --emerald-drape: #1B3B24;
+      --maroon-classic: #660F14;
+      --maroon-timer: #63181E;
+      --cream-paper: #F5EFE6;
+      --cream-card: #F7F3EB;
+      --envelope-cream: #EBE4D5;
+      --pearl-white: #FAF8F5;
+      --janur-gold: #D4C446;
+      --text-ink: #2C1E16;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-deepest);
+      color: var(--pearl-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Typography Helpers & Embossed Text */
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+    .font-arabic {
+      font-family: 'Amiri', serif;
+    }
+    .font-serif-classic {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-sans-clean {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .text-3d-light {
+      text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.75),
+        0 6px 16px rgba(0, 0, 0, 0.65),
+        0 -1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .text-deboss-ink {
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.75),
+        0 -1px 1px rgba(44, 30, 22, 0.18);
+    }
+
+    /* Mobile-First Frame Wrapper (Maksimal 430px, Dipusatkan di Desktop) */
+    .mobile-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: transparent;
+      box-shadow:
+        0 0 85px rgba(1, 8, 4, 0.96),
+        0 0 0 1px rgba(62, 122, 82, 0.35);
+      overflow-x: hidden;
+    }
+
+    /* Fixed Parallax Background Layer (Wallpaper Jelas & Tajam) */
+    .parallax-bg-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 24%, #154025 0%, #0A2013 60%, #051109 100%);
+    }
+
+    .parallax-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      filter: brightness(0.84) contrast(1.08) saturate(1.15);
+      transform: scale(1.02);
+      transition: opacity 1.2s ease;
+    }
+
+    .botanical-texture-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: soft-light;
+      opacity: 0.16;
+      filter: brightness(0.85) saturate(1.15);
+      pointer-events: none;
+    }
+
+    /* Overlay Gradient & Vignette Hijau Botol Gelap */
+    .parallax-bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(8, 24, 14, 0.18) 0%, rgba(5, 18, 10, 0.56) 100%),
+        linear-gradient(180deg, rgba(6, 20, 11, 0.42) 0%, rgba(8, 24, 14, 0.30) 50%, rgba(5, 17, 9, 0.52) 100%);
+    }
+
+    /* Partikel Cahaya / Kunang-Kunang Taman Malam (Slow Ambient Motion) */
+    .firefly-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFF8D6 0%, rgba(212, 196, 70, 0.4) 60%, transparent 100%);
+      box-shadow: 0 0 10px 2px rgba(212, 196, 70, 0.35);
+      animation: floatFirefly 14s ease-in-out infinite;
+      opacity: 0.45;
+    }
+
+    @keyframes floatFirefly {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: 0.22;
+      }
+      50% {
+        transform: translate3d(14px, -28px, 0) scale(1.2);
+        opacity: 0.72;
+      }
+    }
+
+    /* Konten Scrollable di Atas Background */
+    .content-layer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       2. KARTU & PANEL 3D TIMBUL (EMBOSSED TACTILE DEPTH)
+       ========================================================================== */
+    .embossed-cream-card {
+      background: linear-gradient(155deg, #FBF8F1 0%, #F3ECE0 58%, #E7DEC9 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.65),
+        0 4px 10px rgba(0, 0, 0, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 10px rgba(112, 92, 66, 0.22);
+      color: var(--text-ink);
+    }
+
+    .embossed-emerald-card {
+      background: linear-gradient(155deg, #1E492D 0%, #14331E 55%, #0B1F12 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(212, 196, 70, 0.35);
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.78),
+        0 6px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.25),
+        inset 0 -5px 12px rgba(3, 12, 6, 0.72);
+    }
+
+    .embossed-maroon-card {
+      background: linear-gradient(155deg, #7E161D 0%, #660F14 55%, #46080C 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(250, 248, 245, 0.28);
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.78),
+        0 6px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.32),
+        inset 0 -5px 12px rgba(25, 2, 4, 0.75);
+    }
+
+    .tilt-3d-wrap {
+      perspective: 1100px;
+    }
+
+    .tilt-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
+      will-change: transform;
+    }
+
+    /* Tekstur Kertas Halus */
+    .paper-grain {
+      background-image:
+        radial-gradient(rgba(120, 100, 75, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(120, 100, 75, 0.05) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* ==========================================================================
+       3. AMPLOP PEMBUKA 3D TIMBUL & ANIMASI SLOW OPENING (SECTION 1)
+       ========================================================================== */
+    .envelope-wrapper {
+      perspective: 1300px;
+      cursor: pointer;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 344px;
+      aspect-ratio: 340 / 236;
+      margin: 0 auto;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #F5EFE3 0%, #EBE4D5 55%, #DDD3BE 100%);
+      box-shadow:
+        0 28px 52px rgba(0, 0, 0, 0.82),
+        0 10px 20px rgba(0, 0, 0, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 10px rgba(125, 108, 82, 0.28);
+      transform-style: preserve-3d;
+      transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.65s ease;
+    }
+
+    .envelope-wrapper:hover .envelope-card {
+      transform: translateY(-6px) rotateX(4deg) scale(1.015);
+      box-shadow:
+        0 34px 60px rgba(0, 0, 0, 0.88),
+        0 12px 24px rgba(0, 0, 0, 0.7),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
+
+    .envelope-flap-top {
+      transform-origin: top center;
+      transition: transform 1.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .envelope-wrapper.opened .envelope-flap-top {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-wax-seal {
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    .envelope-wrapper.opened .envelope-wax-seal {
+      transform: scale(0.75) translateY(-10px);
+      opacity: 0;
+    }
+
+    .envelope-letter-peek {
+      transition: transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .envelope-wrapper.opened .envelope-letter-peek {
+      transform: translateY(-38px);
+    }
+
+    /* ==========================================================================
+       4. KARTU RENDA VINTAGE 3D TIMBUL & AMPLOP TERBUKA (SECTION 2 - CARD EMERGE)
+       ========================================================================== */
+    .verse-envelope-stage {
+      position: relative;
+      width: 100%;
+      max-width: 392px;
+      margin: 0 auto;
+      padding-top: 44px;
+      perspective: 1300px;
+    }
+
+    /* Penutup Segitiga Belakang Amplop Hijau Botol yang Terbuka */
+    .verse-envelope-back {
+      position: relative;
+      width: 100%;
+      z-index: 1;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.72));
+    }
+
+    .verse-envelope-top-flap {
+      transform-origin: 180px 44px;
+      transform: rotateX(180deg);
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .verse-envelope-stage.is-animated .verse-envelope-top-flap {
+      transform: rotateX(0deg);
+    }
+
+    /* Kartu Surat Renda QS Ar-Rum 21 yang Meluncur Naik Keluar dari Dalam Amplop */
+    .lace-card-wrapper {
+      position: relative;
+      width: 89%;
+      max-width: 336px;
+      margin: -34px auto -132px auto;
+      z-index: 3;
+      filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.78));
+      opacity: 0.15;
+      transform: translate3d(0, 155px, -10px) scale(0.93);
+      transition:
+        transform 2.45s cubic-bezier(0.19, 1, 0.22, 1) 0.45s,
+        opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+      will-change: transform, opacity;
+    }
+
+    .verse-envelope-stage.is-animated .lace-card-wrapper {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .lace-card-body {
+      position: relative;
+      background: linear-gradient(165deg, #FBF8F1 0%, #F4EDE0 60%, #EAE0CE 100%);
+      border-radius: 18px;
+      padding: 15px;
+      border: 4px dotted #FCF9F2;
+      box-shadow:
+        0 0 0 3px var(--cream-card),
+        0 0 0 6px rgba(247, 243, 235, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -5px 14px rgba(125, 102, 72, 0.22);
+    }
+
+    .lace-card-inner-dash {
+      border: 1.5px dashed rgba(44, 30, 22, 0.52);
+      border-radius: 12px;
+      padding: 26px 19px 104px 19px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    /* Kantong Depan Amplop Hijau Botol Tua (#14331E) Timbul 3D Menaik Menutupi Bawah Kertas */
+    .open-emerald-envelope {
+      position: relative;
+      width: 100%;
+      max-width: 392px;
+      margin: -18px auto 0 auto;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.88));
+    }
+
+    /* ==========================================================================
+       5. TOMBOL KAPSUL 3D TIMBUL & MOTION ANIMASI LAMBAT
+       ========================================================================== */
+    .pill-btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 30px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(250, 248, 245, 0.85);
+      background: linear-gradient(180deg, rgba(28, 66, 40, 0.78) 0%, rgba(12, 34, 19, 0.92) 100%);
+      backdrop-filter: blur(8px);
+      color: var(--pearl-white);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.75s ease, background 0.75s ease;
+      box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.58),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.42),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+
+    .pill-btn-3d:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow:
+        0 18px 30px rgba(0, 0, 0, 0.68),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.58),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .pill-btn-3d:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .btn-maroon-3d {
+      background: linear-gradient(180deg, #83171F 0%, #660F14 55%, #4A090D 100%);
+      border: 1px solid rgba(250, 248, 245, 0.38);
+      color: #FAF8F5;
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.52),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 6px rgba(20, 2, 4, 0.65);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+    }
+
+    .btn-maroon-3d:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-shopee-3d {
+      background: linear-gradient(180deg, #F55B2B 0%, #D94114 55%, #AD2D08 100%);
+      border: 1px solid rgba(255, 232, 214, 0.55);
+      color: #FFFFFF;
+      box-shadow:
+        0 8px 18px rgba(173, 45, 8, 0.42),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
+        inset 0 -3px 5px rgba(95, 20, 2, 0.55);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+    }
+
+    .btn-shopee-3d:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    /* Scroll Reveal Animations — SLOW LUXURY MOTION (1.5s - 2.0s) */
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 34px, 0) scale(0.975);
+      transition:
+        opacity 1.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.25s; }
+    .reveal-delay-2 { transition-delay: 0.50s; }
+    .reveal-delay-3 { transition-delay: 0.75s; }
+
+    /* Animasi Mengayun Sangat Lambat untuk Dekorasi Botanical & Mutiara */
+    @keyframes gentleSlowSway {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(1.6deg) translateY(4px); }
+    }
+
+    .sway-botanical {
+      animation: gentleSlowSway 11s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    /* Animasi Mengambang 3D Lambat */
+    @keyframes float3DSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .float-3d-slow {
+      animation: float3DSlow 7.5s ease-in-out infinite;
+    }
+
+    /* Animasi Tirai Gorden Save the Date Tersibak Terbuka Sendiri (Tulisan di Dalam Tirai) */
+    .curtain-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 68px;
+      z-index: 20;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .curtain-panel-left {
+      transform-origin: top left;
+      transform: scaleX(1.38) translateX(0px);
+      transition: transform 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      will-change: transform;
+    }
+
+    .curtain-panel-right {
+      transform-origin: top right;
+      transform: scaleX(1.38) translateX(0px);
+      transition: transform 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      will-change: transform;
+    }
+
+    .curtain-tieback-left,
+    .curtain-tieback-right {
+      opacity: 0;
+      transform: scale(0.75);
+      transition:
+        opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.15s,
+        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.15s;
+    }
+
+    .curtain-stage.curtain-opened .curtain-panel-left,
+    .curtain-stage.curtain-opened .curtain-panel-right {
+      transform: scaleX(1) translateX(0px);
+    }
+
+    .curtain-stage.curtain-opened .curtain-tieback-left,
+    .curtain-stage.curtain-opened .curtain-tieback-right {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Animasi Putar Ikon Musik Lambat */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-spin {
+      animation: spinSlow 14s linear infinite;
+    }
+
+    /* Custom Scrollbar untuk Daftar Ucapan Tamu */
+    .guestbook-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .guestbook-scroll::-webkit-scrollbar-track {
+      background: rgba(5, 17, 9, 0.35);
+      border-radius: 999px;
+    }
+    .guestbook-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 196, 70, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Custom Canva Element Overlay & Drag Handle */
+    .canva-custom-element {
+      position: absolute;
+      z-index: 25;
+      user-select: none;
+      touch-action: none;
+      transition: filter 0.2s ease;
+    }
+    .canva-custom-element img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.65));
+    }
+    body.canva-drag-mode .canva-custom-element {
+      cursor: grab;
+      outline: 2px dashed #D4C446;
+      outline-offset: 4px;
+      border-radius: 10px;
+      background: rgba(212, 196, 70, 0.14);
+    }
+    body.canva-drag-mode .canva-custom-element:active {
+      cursor: grabbing;
+    }
+    .canva-drag-badge {
+      display: none;
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14331E;
+      color: #D4C446;
+      border: 1px solid #D4C446;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    body.canva-drag-mode .canva-drag-badge {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Frame Utama Mobile-First (Maksimal 430px, Dipusatkan di Desktop) -->
+  <main class="mobile-shell" id="app-shell">
+
+    <!-- ========================================================================
+         BACKGROUND UTAMA FIXED PARALLAX (DEEP BOTTLE GREEN + GOOGLE DRIVE)
+         ======================================================================== -->
+    <div class="parallax-bg-layer" aria-hidden="true">
+      <!-- Ilustrasi Taman Botani Malam & Kolam Angsa Bawaan -->
+      <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMax slice" viewBox="0 0 430 900" fill="none">
+        <defs>
+          <radialGradient id="moonGlow" cx="50%" cy="22%" r="48%">
+            <stop offset="0%" stop-color="#255938" stop-opacity="0.48" />
+            <stop offset="60%" stop-color="#0D2918" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#051109" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="pondWater" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#092113" />
+            <stop offset="50%" stop-color="#0D2C19" />
+            <stop offset="100%" stop-color="#041008" />
+          </linearGradient>
+        </defs>
+        <rect width="430" height="900" fill="url(#moonGlow)" />
+        <path d="M-20 0 H450 V160 C370 110, 310 145, 215 95 C120 145, 60 110, -20 160 Z" fill="#071B0E" opacity="0.85" />
+        <path d="M-20 120 C40 160, 75 240, 20 340 C-10 390, -20 420, -20 420 Z" fill="#081E10" opacity="0.8" />
+        <path d="M450 120 C390 160, 355 240, 410 340 C440 390, 450 420, 450 420 Z" fill="#081E10" opacity="0.8" />
+        <path d="M0 730 Q215 705 430 730 V900 H0 Z" fill="url(#pondWater)" />
+        <ellipse cx="215" cy="795" rx="185" ry="26" fill="#133822" opacity="0.35" />
+      </svg>
+
+      <!-- Foto Background Website Google Drive (ID: 1LDF4Lkl8wDbg_j0GSihokCtMlyFGO0S5) -->
+      <!-- GANTI FOTO BACKGROUND -->
+      <img
+        id="img-bg-main"
+        src="https://lh3.googleusercontent.com/d/1LDF4Lkl8wDbg_j0GSihokCtMlyFGO0S5=w1600"
+        data-drive-id="1LDF4Lkl8wDbg_j0GSihokCtMlyFGO0S5"
+        alt="Background Taman Hijau Botol Gelap"
+        class="parallax-bg-img gdrive-asset"
+      />
+
+      <!-- Tekstur Botanical Halus Google Drive (ID: 1ZAOWkwNTUdWQEYiDBzcf8gG6hqZ8eqc-) -->
+      <img
+        id="img-bg-texture"
+        src="https://lh3.googleusercontent.com/d/1ZAOWkwNTUdWQEYiDBzcf8gG6hqZ8eqc-=w1200"
+        data-drive-id="1ZAOWkwNTUdWQEYiDBzcf8gG6hqZ8eqc-"
+        alt=""
+        class="botanical-texture-img gdrive-asset"
+      />
+
+      <!-- Partikel Kunang-Kunang Taman Malam yang Melayang Perlahan -->
+      <span class="firefly-particle" style="top: 18%; left: 22%; animation-delay: 0s;"></span>
+      <span class="firefly-particle" style="top: 34%; left: 78%; animation-delay: 3.5s;"></span>
+      <span class="firefly-particle" style="top: 56%; left: 16%; animation-delay: 6.2s;"></span>
+      <span class="firefly-particle" style="top: 68%; left: 82%; animation-delay: 9s;"></span>
+      <span class="firefly-particle" style="top: 82%; left: 32%; animation-delay: 4.8s;"></span>
+    </div>
+
+    <!-- Overlay Gradient & Vignette Hijau Botol Gelap -->
+    <div class="parallax-bg-overlay" aria-hidden="true"></div>
+
+    <!-- ========================================================================
+         BANNER BANTUAN JIKA FILE GOOGLE DRIVE MASIH RESTRICTED / PRIVATE
+         ======================================================================== -->
+    <div id="drive-helper-banner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[400px] embossed-emerald-card p-3.5 backdrop-blur-md">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-[#D4C446]/20 text-[#D4C446] flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs border border-[#D4C446]/40">
+          !
+        </div>
+        <div class="flex-1 text-[11.5px] leading-relaxed">
+          <p class="font-semibold text-[#D4C446]">Foto Google Drive belum muncul (Akses Restricted)</p>
+          <p class="text-[#FAF8F5]/85 mt-0.5">
+            Ubah izin ke-5 file di Google Drive menjadi <strong>“Siapa saja yang memiliki link”</strong>, atau uji langsung dengan memilih foto dari HP/PC Anda:
+          </p>
+          <div class="flex flex-wrap items-center gap-2 mt-2.5">
+            <button type="button" id="open-local-uploader-btn" class="px-3 py-1.5 rounded-full btn-maroon-3d text-[11px] font-medium">
+              Muat Foto Lokal Sekarang
+            </button>
+            <button type="button" id="dismiss-drive-banner-btn" class="px-2.5 py-1.5 rounded-full bg-white/10 text-[11px] text-white/80 hover:bg-white/20">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Unggah Foto Lokal Sementara untuk Preview Instan -->
+    <div id="local-uploader-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-[370px] embossed-emerald-card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serif-classic text-lg font-bold text-[#D4C446]">Muat Foto Lokal (Preview)</h3>
+          <button type="button" id="close-uploader-modal-btn" class="w-7 h-7 rounded-full bg-white/10 text-xs flex items-center justify-center">✕</button>
+        </div>
+        <p class="text-[11.5px] text-white/80 mb-3 leading-relaxed">
+          Pilih file dari perangkat Anda untuk langsung melihat hasil tampilan 3D sebelum izin Google Drive diubah ke publik:
+        </p>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <label class="block text-white/85 mb-1">1. Foto Sinta (`Sinta Latar Biru.JPG`)</label>
+            <input type="file" accept="image/*" data-target="img-sinta" class="local-file-input w-full text-[11px] bg-black/30 border border-white/20 rounded-lg p-1.5" />
+          </div>
+          <div>
+            <label class="block text-white/85 mb-1">2. Foto Gilang (`Gilang Latar Biru.jpeg`)</label>
+            <input type="file" accept="image/*" data-target="img-gilang" class="local-file-input w-full text-[11px] bg-black/30 border border-white/20 rounded-lg p-1.5" />
+          </div>
+          <div>
+            <label class="block text-white/85 mb-1">3. Background Website (`Background website.jpg`)</label>
+            <input type="file" accept="image/*" data-target="img-bg-main" class="local-file-input w-full text-[11px] bg-black/30 border border-white/20 rounded-lg p-1.5" />
+          </div>
+          <div>
+            <label class="block text-white/85 mb-1">4. Ornamen Bunga (`download (5).png`)</label>
+            <input type="file" accept="image/*" data-target="img-floral-accent" class="local-file-input w-full text-[11px] bg-black/30 border border-white/20 rounded-lg p-1.5" />
+          </div>
+        </div>
+        <button type="button" id="done-uploader-modal-btn" class="mt-4 w-full py-2.5 rounded-full btn-maroon-3d text-xs font-semibold">
+          Selesai &amp; Lihat Hasil
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         FITUR PANEL CUSTOM LINK & KUSTOMISASI UNDANGAN (?admin=true)
+         ======================================================================== -->
+    <div id="customizer-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div class="w-full max-w-[395px] embossed-emerald-card p-5 my-auto max-h-[90dvh] overflow-y-auto guestbook-scroll">
+        <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-3.5">
+          <div>
+            <h3 class="font-serif-classic text-lg font-bold text-[#D4C446]">Panel Admin Undangan</h3>
+            <p class="text-[10.5px] text-white/75">Kelola link tamu, produk kado, maps &amp; elemen website</p>
+          </div>
+          <button type="button" id="close-customizer-btn" class="w-7 h-7 rounded-full bg-white/10 text-xs flex items-center justify-center hover:bg-white/20">✕</button>
+        </div>
+
+        <!-- Tab Mode: 1. Link Tamu | 2. Kelola Kado | 3. Aset & Elemen -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-black/35 mb-4 text-[10.5px] font-semibold">
+          <button type="button" id="tab-guest-link-btn" class="py-2 rounded-lg bg-[#660F14] text-white shadow">
+            1. Link Tamu
+          </button>
+          <button type="button" id="tab-gifts-admin-btn" class="py-2 rounded-lg text-white/75 hover:text-white">
+            2. Produk Kado
+          </button>
+          <button type="button" id="tab-asset-link-btn" class="py-2 rounded-lg text-white/75 hover:text-white">
+            3. Elemen &amp; Canva
+          </button>
+        </div>
+
+        <!-- TAB 1: GENERATOR LINK TAMU UNDANGAN -->
+        <div id="panel-guest-link" class="space-y-3 text-xs">
+          <div>
+            <label class="block text-[11px] text-white/85 mb-1">Ketik Nama Tamu Undangan:</label>
+            <input
+              id="custom-guest-input"
+              type="text"
+              placeholder="Contoh: Bapak Budi Santoso & Keluarga"
+              class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/20 text-xs text-white focus:outline-none focus:border-[#D4C446]"
+            />
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-black/45 border border-[#D4C446]/35">
+            <p class="text-[10px] uppercase tracking-wider text-[#D4C446] font-semibold mb-1">Hasil Link Khusus Tamu:</p>
+            <p id="generated-guest-url" class="text-[10.5px] text-white/90 break-all select-all font-mono leading-relaxed">
+              -
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" id="copy-generated-url-btn" class="py-2.5 px-3 rounded-full btn-maroon-3d text-[11px] font-semibold">
+              📋 Salin Link Saja
+            </button>
+            <button type="button" id="share-wa-guest-btn" class="py-2.5 px-3 rounded-full bg-[#1E7E34] border border-white/30 text-white text-[11px] font-semibold shadow-md hover:brightness-110">
+              💬 Kirim WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: KELOLA PRODUK KADO (TAMBAH, EDIT HARGA/LINK & HAPUS) -->
+        <div id="panel-gifts-admin" class="hidden space-y-3 text-xs">
+          <!-- Form Tambah / Edit Produk Kado -->
+          <div class="p-3 rounded-xl bg-black/35 border border-[#D4C446]/35 space-y-2">
+            <p id="gift-form-title" class="text-[11px] font-bold text-[#D4C446]">+ Tambah Produk Kado Baru</p>
+            <input type="hidden" id="edit-gift-id" value="" />
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-white/80 mb-0.5">Kategori</label>
+                <input id="gift-cat-input" type="text" placeholder="Misal: Dapur" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/20 text-[11px] text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-white/80 mb-0.5">Estimasi Harga</label>
+                <input id="gift-price-input" type="text" placeholder="± Rp 250rb" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/20 text-[11px] text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-white/80 mb-0.5">Nama Barang / Produk</label>
+              <input id="gift-name-input" type="text" placeholder="Misal: Set Piring Keramik" class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/20 text-[11px] text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-white/80 mb-0.5">Link Shopee / Marketplace</label>
+              <input id="gift-url-input" type="url" placeholder="https://shopee.co.id/..." class="w-full px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/20 text-[11px] text-white" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="save-gift-item-btn" class="flex-1 py-2 rounded-full btn-maroon-3d text-[11px] font-semibold">
+                Simpan Produk
+              </button>
+              <button type="button" id="cancel-edit-gift-btn" class="hidden px-3 py-2 rounded-full bg-white/10 text-[10.5px] text-white/80">
+                Batal
+              </button>
+            </div>
+          </div>
+
+          <!-- Daftar Produk Kado Saat Ini -->
+          <div>
+            <p class="text-[11px] font-semibold text-white/85 mb-1.5">Daftar Produk Kado Aktif:</p>
+            <div id="admin-gifts-list" class="space-y-2 max-h-[200px] overflow-y-auto pr-1 guestbook-scroll">
+              <!-- Dirender via JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: EDIT LINK MAPS, ASET GAMBAR, ELEMEN CANVA & HAPUS ELEMEN -->
+        <div id="panel-asset-link" class="hidden space-y-3.5 text-xs">
+          <!-- Sub-Bagian A: Tambah & Geser Elemen PNG Canva -->
+          <div class="p-3 rounded-xl bg-black/40 border border-[#D4C446]/40 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-bold text-[#D4C446]">✨ Tambah Elemen PNG Canva</p>
+              <button
+                type="button"
+                id="toggle-drag-mode-btn"
+                class="px-2.5 py-1 rounded-full bg-[#D4C446] text-[#0A2213] text-[10px] font-bold shadow hover:brightness-110"
+              >
+                ✋ Mode Geser Elemen
+              </button>
+            </div>
+            <p class="text-[10px] text-white/75 leading-relaxed">
+              Tempel link gambar PNG transparan Canva (Drive/URL) atau pilih file dari perangkat, lalu aktifkan <strong>Mode Geser</strong> untuk menyeret posisinya langsung di layar.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-white/80 mb-0.5">Target Section</label>
+                <select id="canva-section-select" class="w-full px-2 py-1.5 rounded-lg bg-black/50 border border-white/20 text-[10.5px] text-white">
+                  <option value="section-cover">1. Cover / Amplop</option>
+                  <option value="section-verse">2. Ayat QS Ar-Rum</option>
+                  <option value="section-couple">3. Profil Mempelai</option>
+                  <option value="section-date">4. Save the Date</option>
+                  <option value="section-event">5. Akad &amp; Resepsi</option>
+                  <option value="section-gift">6. Kirim Kado</option>
+                  <option value="section-wishes">7. Ucapan &amp; Penutup</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-white/80 mb-0.5">Lebar Elemen (px)</label>
+                <input id="canva-width-input" type="number" min="30" max="420" value="130" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/20 text-[10.5px] text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-white/80 mb-0.5">Nama / Label Elemen</label>
+              <input id="canva-label-input" type="text" placeholder="Misal: Bunga Sudut Atas" class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/20 text-[10.5px] text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-white/80 mb-0.5">Link Gambar PNG (Google Drive / URL)</label>
+              <input id="canva-url-input" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/20 text-[10.5px] text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-white/80 mb-0.5">Atau Pilih File PNG dari HP/Laptop</label>
+              <input id="canva-file-input" type="file" accept="image/*" class="w-full text-[10px] bg-black/40 border border-white/20 rounded-lg p-1 text-white/85" />
+            </div>
+            <button type="button" id="add-canva-element-btn" class="w-full py-2 rounded-full btn-maroon-3d text-[11px] font-semibold">
+              + Pasang Elemen Canva ke Layar
+            </button>
+
+            <!-- Daftar Elemen Canva yang Sudah Dipasang -->
+            <div id="canva-elements-list" class="space-y-1.5 pt-1 max-h-[160px] overflow-y-auto pr-1 guestbook-scroll">
+              <!-- Diisi otomatis via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Sub-Bagian B: Link Maps & Foto Utama -->
+          <div class="space-y-2 pt-1 border-t border-white/15">
+            <p class="text-[11px] font-bold text-[#D4C446]">Link Lokasi &amp; Foto Utama</p>
+            <div>
+              <label class="block text-[10.5px] text-white/85 mb-0.5">Link Google Maps Lokasi Acara</label>
+              <input id="asset-maps-url" type="url" placeholder="https://maps.google.com/..." class="w-full px-3 py-2 rounded-lg bg-black/35 border border-white/20 text-[11px] text-white" />
+            </div>
+            <div>
+              <label class="block text-[10.5px] text-white/85 mb-0.5">Link Background Website (Drive / Canva)</label>
+              <input id="asset-bg-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-black/35 border border-white/20 text-[11px] text-white" />
+            </div>
+            <div>
+              <label class="block text-[10.5px] text-white/85 mb-0.5">Link Foto Mempelai Wanita (Sinta)</label>
+              <input id="asset-sinta-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-black/35 border border-white/20 text-[11px] text-white" />
+            </div>
+            <div>
+              <label class="block text-[10.5px] text-white/85 mb-0.5">Link Foto Mempelai Pria (Gilang)</label>
+              <input id="asset-gilang-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-black/35 border border-white/20 text-[11px] text-white" />
+            </div>
+          </div>
+
+          <!-- Sub-Bagian C: Kontrol Hapus / Sembunyikan Elemen & Section Bawaan -->
+          <div class="pt-2 border-t border-white/15">
+            <p class="text-[11px] font-bold text-[#D4C446] mb-1.5">Hapus / Sembunyikan Elemen Bawaan:</p>
+            <div id="admin-elements-list" class="space-y-1.5 max-h-[165px] overflow-y-auto pr-1 guestbook-scroll">
+              <!-- Diisi via JavaScript -->
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" id="apply-custom-assets-btn" class="flex-1 py-2.5 rounded-full btn-maroon-3d text-[11px] font-semibold">
+              Simpan &amp; Terapkan
+            </button>
+            <button type="button" id="reset-custom-assets-btn" class="px-3 py-2.5 rounded-full bg-white/10 text-[11px] text-white/80 hover:bg-white/20">
+              Reset Semua
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner Melayang Saat Mode Geser Elemen Canva Aktif -->
+    <div id="drag-mode-toolbar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[390px] embossed-emerald-card px-4 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+      <div class="text-[11px]">
+        <p class="font-bold text-[#D4C446]">✋ Mode Geser Elemen Aktif</p>
+        <p class="text-[10px] text-white/80">Seret elemen Canva langsung untuk mengatur posisi</p>
+      </div>
+      <button type="button" id="exit-drag-mode-btn" class="px-3 py-1.5 rounded-full btn-maroon-3d text-[10.5px] font-semibold shrink-0">
+        ✓ Selesai Geser
+      </button>
+    </div>
+
+    <!-- Kontrol Melayang di Pojok Bawah Frame Mobile -->
+    <div class="fixed bottom-4 z-40 pointer-events-none w-full max-w-[430px] left-1/2 -translate-x-1/2 px-4 flex justify-between items-center">
+      <!-- Tombol Custom Link (Muncul jika URL memakai ?admin=true atau diklik 3x pada judul) -->
+      <button
+        id="open-customizer-btn"
+        type="button"
+        class="hidden pointer-events-auto px-3.5 py-2 rounded-full bg-[#0A2213]/90 border border-[#D4C446]/65 text-[#D4C446] text-[11px] font-semibold shadow-lg backdrop-blur-md flex items-center gap-1.5 hover:brightness-110"
+      >
+        <span>🔗</span>
+        <span>Custom Link</span>
+      </button>
+      <div id="bottom-left-spacer"></div>
+
+      <!-- Tombol Audio Musik Latar 3D -->
+      <button
+        id="music-toggle-btn"
+        type="button"
+        aria-label="Putar atau Hentikan Musik"
+        class="pointer-events-auto w-11 h-11 rounded-full btn-maroon-3d flex items-center justify-center backdrop-blur-md"
+      >
+        <svg id="music-icon-on" class="w-5 h-5 hidden music-spin" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+        </svg>
+        <svg id="music-icon-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Notifikasi Toast Non-Blocking -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full embossed-emerald-card text-[#FAF8F5] text-xs font-medium opacity-0 pointer-events-none transition-opacity duration-500">
+      Berhasil disalin!
+    </div>
+
+    <!-- ========================================================================
+         LAPISAN KONTEN UTAMA (7 SECTION VERTIKAL 3D TIMBUL)
+         ======================================================================== -->
+    <div class="content-layer">
+
+      <!-- ======================================================================
+           SECTION 1: COVER / AMPLOP PEMBUKA 3D TIMBUL (FULL VIEWPORT HEIGHT)
+           ====================================================================== -->
+      <section id="section-cover" class="min-h-[100dvh] flex flex-col justify-between items-center px-6 py-12 text-center relative">
+        <!-- Bagian Atas: Sub-judul & Nama Mempelai Script Putih Timbul 3D -->
+        <header id="cover-header-trigger" class="pt-4 reveal-item is-visible select-none">
+          <p class="text-[12.5px] tracking-[0.26em] uppercase text-[#FAF8F5]/90 font-light mb-2 text-3d-light">
+            The Wedding of
+          </p>
+          <h1 class="font-script text-[60px] leading-[1.08] text-[#FAF8F5] text-3d-light">
+            Gilang &amp; Sinta
+          </h1>
+        </header>
+
+        <!-- Bagian Tengah: Ilustrasi Amplop Tertutup Krem 3D Timbul + Segel Lilin Hijau Botol -->
+        <div class="w-full my-auto py-4 reveal-item is-visible reveal-delay-1 float-3d-slow">
+          <div id="envelope-trigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Buka Amplop Undangan">
+            <div class="envelope-card paper-grain overflow-hidden">
+              <!-- Kartu Surat di Dalam yang Menyembul Saat Dibuka -->
+              <div class="envelope-letter-peek absolute inset-x-4 top-4 bottom-4 bg-[#FAF6EE] rounded-md border border-[#D5CBB8] flex flex-col items-center justify-center p-4 shadow-md">
+                <span class="font-serif-classic italic text-xs text-[#660F14]">Undangan Pernikahan</span>
+                <span class="font-script text-2xl text-[#14331E] mt-1">Gilang &amp; Sinta</span>
+                <span class="text-[10px] tracking-widest uppercase text-[#5C4E3C] mt-1">21 . 08 . 2027</span>
+              </div>
+
+              <!-- SVG Lipatan Amplop Krem 3D & Segel Lilin Hijau Botol Tua (#14331E) -->
+              <svg class="relative z-10 w-full h-full block" viewBox="0 0 340 236" fill="none">
+                <defs>
+                  <linearGradient id="envLeft" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#DFD6C3" />
+                    <stop offset="100%" stop-color="#EAE3D3" />
+                  </linearGradient>
+                  <linearGradient id="envRight" x1="100%" y1="50%" x2="0%" y2="50%">
+                    <stop offset="0%" stop-color="#DCD2BE" />
+                    <stop offset="100%" stop-color="#E8E0CF" />
+                  </linearGradient>
+                  <linearGradient id="envBottom" x1="50%" y1="100%" x2="50%" y2="0%">
+                    <stop offset="0%" stop-color="#E3DAC7" />
+                    <stop offset="100%" stop-color="#F2ECE0" />
+                  </linearGradient>
+                  <linearGradient id="envTop" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#F8F3E8" />
+                    <stop offset="100%" stop-color="#E6DEC9" />
+                  </linearGradient>
+                  <radialGradient id="waxSeal3D" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#285C3A" />
+                    <stop offset="48%" stop-color="#14331E" />
+                    <stop offset="88%" stop-color="#0A1E11" />
+                    <stop offset="100%" stop-color="#1C4228" />
+                  </radialGradient>
+                </defs>
+
+                <polygon points="0,0 175,118 0,236" fill="url(#envLeft)" />
+                <polygon points="340,0 165,118 340,236" fill="url(#envRight)" />
+                <path d="M0 236 L170 108 L340 236 Z" fill="url(#envBottom)" stroke="rgba(165, 150, 125, 0.35)" stroke-width="1" />
+
+                <g class="envelope-flap-top">
+                  <path d="M0 0 L170 132 L340 0 Z" fill="url(#envTop)" stroke="rgba(155, 140, 115, 0.42)" stroke-width="1" />
+                  <text
+                    x="170"
+                    y="58"
+                    text-anchor="middle"
+                    fill="#3A2E25"
+                    font-family="'Cormorant Garamond', serif"
+                    font-style="italic"
+                    font-size="18.5"
+                    letter-spacing="0.03em"
+                  >
+                    You’re Invited!
+                  </text>
+                </g>
+
+                <g class="envelope-wax-seal" transform="translate(170, 126)">
+                  <path
+                    d="M0 -24 C7 -25, 14 -20, 19 -14 C24 -8, 25 1, 22 9 C19 17, 12 23, 4 24 C-4 25, -13 22, -19 15 C-24 8, -25 -1, -21 -9 C-17 -17, -8 -23, 0 -24 Z"
+                    fill="url(#waxSeal3D)"
+                  />
+                  <ellipse cx="-6" cy="-9" rx="6" ry="2.5" transform="rotate(-25 -6 -9)" fill="rgba(255,255,255,0.22)" />
+                  <circle cx="0" cy="0" r="15.5" stroke="#2D633E" stroke-width="1.3" fill="none" />
+                  <circle cx="0" cy="0" r="13.5" stroke="#08160C" stroke-width="0.9" fill="none" />
+                  <text
+                    x="0"
+                    y="4.5"
+                    text-anchor="middle"
+                    fill="#D4C446"
+                    font-family="'Great Vibes', cursive"
+                    font-size="13.5"
+                  >
+                    G&amp;S
+                  </text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian Bawah: Teks Miring "Start Here!" & Kotak Tamu Undangan sebagai Tombol Buka -->
+        <div class="pb-3 reveal-item is-visible reveal-delay-2">
+          <p class="font-serif-classic italic text-[17px] text-[#FAF8F5] mb-3 tracking-wide text-3d-light">
+            Start Here!
+          </p>
+          <button
+            id="open-invitation-btn"
+            type="button"
+            class="inline-block px-6 py-2.5 rounded-2xl bg-[#092012]/80 border border-[#D4C446]/60 backdrop-blur-xs shadow-[0_12px_26px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:-translate-y-1 active:translate-y-0 cursor-pointer"
+          >
+            <p class="text-[10.5px] text-[#FAF8F5]/80 tracking-wider uppercase">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <p id="guest-name-display" class="text-[14px] font-semibold text-[#D4C446] mt-0.5 underline underline-offset-4 decoration-[#D4C446]/65">Tamu Undangan</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 2: KUTIPAN AYAT SUCI (KARTU RENDA KELUAR DARI DALAM AMPLOP 3D)
+           ====================================================================== -->
+      <section id="section-verse" class="min-h-[100dvh] flex flex-col justify-center items-center px-5 py-16 relative overflow-hidden">
+        <!-- Dekorasi Sudut Kanan Atas: Untaian Mutiara Putih 3D Menjuntai -->
+        <svg id="el-pearls-top" class="absolute top-0 right-0 w-36 h-44 pointer-events-none z-10 sway-botanical drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)]" viewBox="0 0 150 180" fill="none">
+          <defs>
+            <radialGradient id="pearlGrad" cx="32%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#F2ECE1" />
+              <stop offset="100%" stop-color="#B5AA92" />
+            </radialGradient>
+          </defs>
+          <path d="M90 -5 Q105 55 155 95" stroke="rgba(255,255,255,0.48)" stroke-width="1" fill="none" />
+          <circle cx="93" cy="10" r="4.5" fill="url(#pearlGrad)" />
+          <circle cx="99" cy="24" r="5" fill="url(#pearlGrad)" />
+          <circle cx="107" cy="38" r="5.5" fill="url(#pearlGrad)" />
+          <circle cx="117" cy="52" r="5" fill="url(#pearlGrad)" />
+          <circle cx="129" cy="66" r="5.5" fill="url(#pearlGrad)" />
+          <circle cx="141" cy="80" r="4.5" fill="url(#pearlGrad)" />
+          <path d="M55 -5 Q82 82 155 145" stroke="rgba(255,255,255,0.48)" stroke-width="1" fill="none" />
+          <circle cx="60" cy="12" r="4" fill="url(#pearlGrad)" />
+          <circle cx="67" cy="28" r="5" fill="url(#pearlGrad)" />
+          <circle cx="76" cy="45" r="5.5" fill="url(#pearlGrad)" />
+          <circle cx="87" cy="62" r="6" fill="url(#pearlGrad)" />
+          <circle cx="99" cy="79" r="5.5" fill="url(#pearlGrad)" />
+          <circle cx="112" cy="96" r="5" fill="url(#pearlGrad)" />
+          <circle cx="126" cy="112" r="5.5" fill="url(#pearlGrad)" />
+          <circle cx="140" cy="128" r="4.5" fill="url(#pearlGrad)" />
+        </svg>
+
+        <!-- Panggung Amplop 3D: Tutup Amplop Terbuka -> Kartu QS Ar-Rum 21 Meluncur Naik Keluar -->
+        <div id="verse-envelope-stage" class="verse-envelope-stage">
+          <!-- 1. Bagian Belakang & Penutup Segitiga Amplop Hijau Botol -->
+          <div class="verse-envelope-back">
+            <svg class="w-full h-auto block" viewBox="0 0 360 66" fill="none">
+              <defs>
+                <linearGradient id="verseFlapGrad" x1="180" y1="0" x2="180" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1D472B" />
+                  <stop offset="100%" stop-color="#0D2415" />
+                </linearGradient>
+              </defs>
+              <!-- Lipatan Segitiga Penutup Atas Amplop -->
+              <path
+                class="verse-envelope-top-flap"
+                d="M14 48 L180 4 L346 48 Z"
+                fill="url(#verseFlapGrad)"
+                stroke="rgba(212, 196, 70, 0.35)"
+                stroke-width="1"
+              />
+              <!-- Rongga Bagian Dalam Amplop Gelap -->
+              <path d="M14 48 H346 V66 H14 Z" fill="#07160C" />
+            </svg>
+          </div>
+
+          <!-- 2. Kartu Surat Krem Berenda Timbul 3D (Keluar Perlahan dari Dalam Amplop) -->
+          <div class="lace-card-wrapper tilt-3d-wrap">
+            <div class="tilt-3d-card relative">
+              <!-- Hiasan Bunga Lily Putih & Daun Keladi Merah Marun Timbul 3D (Sudut Kiri Atas) -->
+              <svg class="absolute -top-9 -left-6 w-32 h-32 z-20 pointer-events-none drop-shadow-[0_12px_16px_rgba(0,0,0,0.65)]" viewBox="0 0 140 140" fill="none">
+                <path d="M48 64 C24 56, 12 36, 24 20 C36 6, 58 22, 56 48 Z" fill="#660F14" />
+                <path d="M48 64 C32 45, 28 32, 26 22" stroke="#9B2C34" stroke-width="1.2" />
+                <path d="M36 44 L24 40 M42 36 L38 24" stroke="#9B2C34" stroke-width="0.9" />
+                <path d="M56 54 C68 28, 92 22, 102 34 C94 48, 74 56, 56 54 Z" fill="#1B3B24" />
+                <path d="M42 72 C20 74, 10 92, 22 104 C36 96, 44 84, 42 72 Z" fill="#14331E" />
+                <g transform="translate(56, 58)">
+                  <path d="M0 0 C-14 -22, -4 -40, 6 -36 C16 -32, 12 -14, 0 0 Z" fill="#FAF8F5" stroke="#E5DEC9" stroke-width="0.8" />
+                  <path d="M0 0 C16 -18, 36 -12, 34 -2 C32 8, 14 8, 0 0 Z" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="0.8" />
+                  <path d="M0 0 C20 10, 18 32, 8 32 C-2 32, -4 14, 0 0 Z" fill="#F7F3EB" stroke="#E5DEC9" stroke-width="0.8" />
+                  <path d="M0 0 C-12 20, -32 16, -30 6 C-28 -4, -12 -6, 0 0 Z" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="0.8" />
+                  <path d="M0 0 C-24 -2, -26 -22, -16 -24 C-6 -26, -2 -10, 0 0 Z" fill="#F5EFE6" stroke="#E5DEC9" stroke-width="0.8" />
+                  <circle cx="0" cy="0" r="3.5" fill="#D4C446" />
+                  <circle cx="5" cy="-4" r="1.5" fill="#B5892E" />
+                  <circle cx="-4" cy="4" r="1.5" fill="#B5892E" />
+                </g>
+                <path d="M32 76 Q24 96 28 116" stroke="#1B3B24" stroke-width="1.3" fill="none" />
+                <circle cx="27" cy="100" r="3.5" fill="#7D1820" />
+                <circle cx="28" cy="114" r="3" fill="#660F14" />
+              </svg>
+
+              <!-- Badan Kartu Renda 3D -->
+              <div class="lace-card-body paper-grain">
+                <div class="lace-card-inner-dash text-center">
+                  <p class="font-serif-classic text-[16px] leading-[1.74] text-[#2C1E16] font-normal text-deboss-ink">
+                    “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan-Nya di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+                  </p>
+                  <p class="font-serif-classic text-[16px] font-bold text-[#2C1E16] mt-4 tracking-wide text-deboss-ink">
+                    QS Ar-Rum 21
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Kantong Depan Amplop Hijau Botol Tua (#14331E) Timbul 3D Menaik Menutupi Pangkal Kartu -->
+          <div class="open-emerald-envelope">
+            <svg class="w-full h-auto block" viewBox="0 0 360 225" fill="none">
+              <defs>
+                <linearGradient id="openEnvFront" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#1E482C" />
+                  <stop offset="100%" stop-color="#0E2516" />
+                </linearGradient>
+              </defs>
+              <!-- Badan Saku Belakang Tertutup Rapat di Bagian Bawah -->
+              <rect x="6" y="42" width="348" height="182" rx="10" fill="#0B1F12" />
+              <!-- Sisi Kiri & Kanan Saku Amplop -->
+              <path d="M6 10 L174 122 L6 218 Z" fill="#14331E" />
+              <path d="M354 10 L186 122 L354 218 Z" fill="#112B19" />
+              <!-- Lipatan Segitiga Depan Amplop dengan Bevel Emas -->
+              <path d="M6 218 L180 96 L354 218 C352 222 348 224 342 224 H18 C12 224 8 222 6 218 Z" fill="url(#openEnvFront)" stroke="rgba(212, 196, 70, 0.48)" stroke-width="1.2" />
+              <!-- Monogram Segel Tengah Saku G&S -->
+              <circle cx="180" cy="144" r="19" fill="#14331E" stroke="#D4C446" stroke-width="1.3" stroke-opacity="0.88" />
+              <text x="180" y="149" text-anchor="middle" fill="#D4C446" font-family="'Great Vibes', cursive" font-size="16.5">G&amp;S</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 3: PROFIL MEMPELAI (ASYMMETRIC VINTAGE 3D FRAMES)
+           ====================================================================== -->
+      <section id="section-couple" class="min-h-[100dvh] flex flex-col justify-center px-5 py-16 relative overflow-hidden">
+        <!-- Header Bismillah & Mukadimah -->
+        <div class="text-center mb-8 reveal-item">
+          <p class="font-arabic text-[27px] leading-relaxed text-[#FAF8F5] text-3d-light mb-2" dir="rtl">
+            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+          </p>
+          <p class="text-[12.5px] leading-[1.68] text-[#FAF8F5]/90 max-w-[330px] mx-auto font-light">
+            Dengan memohon rahmat dan ridho Allah SWT. kami mengundang Bapak/Ibu/Saudara/i untuk hadir di pernikahan kami:
+          </p>
+        </div>
+
+        <!-- Mempelai Wanita (Kiri Atas: Bingkai Oval 3D Timbul) -->
+        <div class="flex items-center gap-3.5 mb-2 reveal-item reveal-delay-1">
+          <div class="tilt-3d-wrap shrink-0">
+            <div class="tilt-3d-card relative w-[142px] h-[180px]">
+              <div class="absolute inset-[13px] rounded-[50%] overflow-hidden bg-gradient-to-b from-[#1A3B27] to-[#0D2115] shadow-[inset_0_6px_14px_rgba(0,0,0,0.85)] flex items-center justify-center">
+                <svg class="w-20 h-24 text-[#E8DFC8]/45" viewBox="0 0 100 120" fill="currentColor">
+                  <circle cx="50" cy="38" r="18" />
+                  <path d="M22 108 C22 76, 78 76, 78 108 Z" />
+                </svg>
+                <!-- GANTI FOTO SINTA (`Sinta Latar Biru.JPG` - ID: 1buV-fKy5PMWNheVYUacSM1YPgUJRdgGM) -->
+                <img
+                  id="img-sinta"
+                  src="https://lh3.googleusercontent.com/d/1buV-fKy5PMWNheVYUacSM1YPgUJRdgGM=w1000"
+                  data-drive-id="1buV-fKy5PMWNheVYUacSM1YPgUJRdgGM"
+                  alt="Sinta Nurhiba, S.I.Kom"
+                  style="object-fit: cover; object-position: center top;"
+                  class="absolute inset-0 w-full h-full gdrive-asset"
+                />
+              </div>
+
+              <!-- SVG Bingkai Ukiran Baroque Putih Gading 3D Timbul -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_14px_22px_rgba(0,0,0,0.85)]" viewBox="0 0 150 190" fill="none">
+                <ellipse cx="75" cy="95" rx="63" ry="82" stroke="#FAF6EE" stroke-width="6" />
+                <ellipse cx="75" cy="95" rx="67" ry="86" stroke="#E5DEC9" stroke-width="1.6" stroke-dasharray="4 3" />
+                <ellipse cx="75" cy="95" rx="59" ry="78" stroke="#CBBFA6" stroke-width="1.4" />
+                <path d="M55 12 Q75 0 95 12 Q82 16 75 11 Q68 16 55 12 Z" fill="#FAF6EE" />
+                <circle cx="75" cy="7" r="3" fill="#FAF6EE" />
+                <circle cx="10" cy="95" r="3.5" fill="#FAF6EE" />
+                <circle cx="140" cy="95" r="3.5" fill="#FAF6EE" />
+              </svg>
+
+              <!-- Hiasan Bunga Amaranthus Maroon Menjuntai -->
+              <svg class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-28 h-16 pointer-events-none z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.75)]" viewBox="0 0 120 70" fill="none">
+                <path d="M60 16 C42 10, 26 16, 22 26 C36 28, 48 24, 60 16 Z" fill="#1B3B24" />
+                <path d="M60 16 C78 10, 94 16, 98 26 C84 28, 72 24, 60 16 Z" fill="#14331E" />
+                <circle cx="60" cy="18" r="9" fill="#660F14" />
+                <circle cx="60" cy="18" r="5" fill="#8B1820" />
+                <circle cx="46" cy="20" r="6.5" fill="#7A141B" />
+                <circle cx="74" cy="20" r="6.5" fill="#7A141B" />
+                <path d="M52 24 Q46 44 50 62" stroke="#660F14" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 3" />
+                <path d="M60 26 Q60 48 58 66" stroke="#7A141B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2 3" />
+                <path d="M68 24 Q74 44 70 60" stroke="#660F14" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 3" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Detail Nama & Orang Tua Mempelai Wanita -->
+          <div class="text-left flex-1">
+            <h2 class="font-script text-[31px] leading-[1.15] text-[#FAF8F5] text-3d-light">
+              Sinta Nurhiba, S.I.Kom
+            </h2>
+            <p class="text-[11.5px] leading-[1.58] text-[#FAF8F5]/85 mt-1.5 font-light">
+              Putri Keempat dari<br />
+              Alm. Bapak (Toteng Jauharan) &amp;<br />
+              Ibu (Eti Suryati)
+            </p>
+          </div>
+        </div>
+
+        <!-- Simbol "&" Besar 3D di Tengah Layar -->
+        <div class="text-center my-1 reveal-item reveal-delay-2">
+          <span class="font-script text-[54px] leading-none text-[#FAF8F5] text-3d-light">
+            &amp;
+          </span>
+        </div>
+
+        <!-- Mempelai Pria (Kanan Bawah: Bingkai Oval 3D Timbul) -->
+        <div class="flex items-center gap-3.5 mt-1 reveal-item reveal-delay-2">
+          <div class="text-right flex-1">
+            <h2 class="font-script text-[31px] leading-[1.15] text-[#FAF8F5] text-3d-light">
+              Gilang Ramadan, S.M
+            </h2>
+            <p class="text-[11.5px] leading-[1.58] text-[#FAF8F5]/85 mt-1.5 font-light">
+              Putra Pertama dari<br />
+              Bapak (Wawan Suparman) &amp;<br />
+              Ibu (Eti Rohaeti)
+            </p>
+          </div>
+
+          <div class="tilt-3d-wrap shrink-0">
+            <div class="tilt-3d-card relative w-[142px] h-[180px]">
+              <div class="absolute inset-[13px] rounded-[50%] overflow-hidden bg-gradient-to-b from-[#1A3B27] to-[#0D2115] shadow-[inset_0_6px_14px_rgba(0,0,0,0.85)] flex items-center justify-center">
+                <svg class="w-20 h-24 text-[#E8DFC8]/45" viewBox="0 0 100 120" fill="currentColor">
+                  <circle cx="50" cy="36" r="17" />
+                  <path d="M20 108 C20 74, 80 74, 80 108 Z" />
+                </svg>
+                <!-- GANTI FOTO GILANG (`Gilang Latar Biru.jpeg` - ID: 1d_vouGDozaWRW1zargrIAQ-52NlRnDfu) -->
+                <img
+                  id="img-gilang"
+                  src="https://lh3.googleusercontent.com/d/1d_vouGDozaWRW1zargrIAQ-52NlRnDfu=w1000"
+                  data-drive-id="1d_vouGDozaWRW1zargrIAQ-52NlRnDfu"
+                  alt="Gilang Ramadan, S.M"
+                  style="object-fit: cover; object-position: center top;"
+                  class="absolute inset-0 w-full h-full gdrive-asset"
+                />
+              </div>
+
+              <!-- SVG Bingkai Ukiran Baroque Putih Gading 3D Timbul -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_14px_22px_rgba(0,0,0,0.85)]" viewBox="0 0 150 190" fill="none">
+                <ellipse cx="75" cy="95" rx="63" ry="82" stroke="#FAF6EE" stroke-width="6" />
+                <ellipse cx="75" cy="95" rx="67" ry="86" stroke="#E5DEC9" stroke-width="1.6" stroke-dasharray="4 3" />
+                <ellipse cx="75" cy="95" rx="59" ry="78" stroke="#CBBFA6" stroke-width="1.4" />
+                <path d="M55 12 Q75 0 95 12 Q82 16 75 11 Q68 16 55 12 Z" fill="#FAF6EE" />
+                <circle cx="75" cy="7" r="3" fill="#FAF6EE" />
+                <circle cx="10" cy="95" r="3.5" fill="#FAF6EE" />
+                <circle cx="140" cy="95" r="3.5" fill="#FAF6EE" />
+              </svg>
+
+              <!-- Hiasan Bunga Amaranthus Maroon Menjuntai -->
+              <svg class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-28 h-16 pointer-events-none z-10 drop-shadow-[0_6px_10px_rgba(0,0,0,0.75)]" viewBox="0 0 120 70" fill="none">
+                <path d="M60 16 C42 10, 26 16, 22 26 C36 28, 48 24, 60 16 Z" fill="#1B3B24" />
+                <path d="M60 16 C78 10, 94 16, 98 26 C84 28, 72 24, 60 16 Z" fill="#14331E" />
+                <circle cx="60" cy="18" r="9" fill="#660F14" />
+                <circle cx="60" cy="18" r="5" fill="#8B1820" />
+                <circle cx="46" cy="20" r="6.5" fill="#7A141B" />
+                <circle cx="74" cy="20" r="6.5" fill="#7A141B" />
+                <path d="M52 24 Q46 44 50 62" stroke="#660F14" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 3" />
+                <path d="M60 26 Q60 48 58 66" stroke="#7A141B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2 3" />
+                <path d="M68 24 Q74 44 70 60" stroke="#660F14" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dekorasi Pojok Kiri Bawah: Untaian Mutiara Putih 3D Melengkung -->
+        <svg id="el-pearls-bottom" class="absolute bottom-2 left-0 w-36 h-36 pointer-events-none opacity-95 drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)]" viewBox="0 0 150 150" fill="none">
+          <path d="M-5 55 Q58 85 92 155" stroke="rgba(255,255,255,0.48)" stroke-width="1" fill="none" />
+          <circle cx="10" cy="64" r="4.5" fill="url(#pearlGrad)" />
+          <circle cx="25" cy="74" r="5.5" fill="url(#pearlGrad)" />
+          <circle cx="40" cy="86" r="5" fill="url(#pearlGrad)" />
+          <circle cx="54" cy="100" r="6" fill="url(#pearlGrad)" />
+          <circle cx="66" cy="115" r="5" fill="url(#pearlGrad)" />
+          <circle cx="77" cy="131" r="5.5" fill="url(#pearlGrad)" />
+          <circle cx="86" cy="146" r="4.5" fill="url(#pearlGrad)" />
+        </svg>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 4: SAVE THE DATE & LIVE COUNTDOWN (GORDEN PANJANG SAMPAI COUNTDOWN)
+           ====================================================================== -->
+      <section id="section-date" class="min-h-[100dvh] flex flex-col justify-between items-center px-5 pb-16 pt-28 relative overflow-hidden">
+        <!-- Dekorasi Tirai Kain Beludru Hijau Botol (#1B3B24) Memanjang Hingga Menyentuh Countdown -->
+        <div id="save-date-curtain" class="curtain-stage">
+          <svg class="w-full h-full drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)]" preserveAspectRatio="none" viewBox="0 0 430 680" fill="none">
+            <defs>
+              <linearGradient id="drapeLeftGrad" x1="0%" y1="0%" x2="100%" y2="60%">
+                <stop offset="0%" stop-color="#0D2013" />
+                <stop offset="45%" stop-color="#1B3B24" />
+                <stop offset="75%" stop-color="#285535" />
+                <stop offset="100%" stop-color="#14331E" />
+              </linearGradient>
+              <linearGradient id="drapeRightGrad" x1="100%" y1="0%" x2="0%" y2="60%">
+                <stop offset="0%" stop-color="#0D2013" />
+                <stop offset="45%" stop-color="#1B3B24" />
+                <stop offset="75%" stop-color="#285535" />
+                <stop offset="100%" stop-color="#14331E" />
+              </linearGradient>
+            </defs>
+
+            <!-- Panel Tirai Kiri (Menjuntai Penuh Sampai Batas Atas Kotak Countdown) -->
+            <g class="curtain-panel-left">
+              <path d="M0 0 H218 C176 145 112 245 34 310 L26 680 H0 V0 Z" fill="url(#drapeLeftGrad)" />
+              <path d="M55 0 C44 140 30 340 20 678" stroke="#09170D" stroke-width="3.5" opacity="0.62" />
+              <path d="M110 0 C92 105 64 205 26 308" stroke="#316641" stroke-width="2.5" opacity="0.48" />
+              <path d="M165 0 C138 98 94 200 32 309" stroke="#09170D" stroke-width="2.5" opacity="0.55" />
+              <path d="M18 310 C15 440 12 565 10 680" stroke="#316641" stroke-width="2.2" opacity="0.42" />
+            </g>
+
+            <!-- Panel Tirai Kanan (Menjuntai Penuh Sampai Batas Atas Kotak Countdown) -->
+            <g class="curtain-panel-right">
+              <path d="M430 0 H212 C254 145 318 245 396 310 L404 680 H430 V0 Z" fill="url(#drapeRightGrad)" />
+              <path d="M375 0 C386 140 400 340 410 678" stroke="#09170D" stroke-width="3.5" opacity="0.62" />
+              <path d="M320 0 C338 105 366 205 404 308" stroke="#316641" stroke-width="2.5" opacity="0.48" />
+              <path d="M265 0 C292 98 336 200 398 309" stroke="#09170D" stroke-width="2.5" opacity="0.55" />
+              <path d="M412 310 C415 440 418 565 420 680" stroke="#316641" stroke-width="2.2" opacity="0.42" />
+            </g>
+
+            <!-- Pengikat Bunga & Mutiara Kiri (Muncul saat Tirai Tersibak) -->
+            <g class="curtain-tieback-left" transform="translate(32, 308)">
+              <path d="M0 0 Q18 36 6 70" stroke="#FAF8F5" stroke-width="1.2" fill="none" />
+              <circle cx="8" cy="20" r="3.5" fill="url(#pearlGrad)" />
+              <circle cx="11" cy="38" r="4" fill="url(#pearlGrad)" />
+              <circle cx="8" cy="56" r="3.5" fill="url(#pearlGrad)" />
+              <path d="M-4 -8 C-16 -26, 4 -34, 10 -18 C14 -6, 2 2, -4 -8 Z" fill="#660F14" />
+              <circle cx="8" cy="2" r="9" fill="#C97B84" />
+              <circle cx="8" cy="2" r="5" fill="#E29CA4" />
+              <circle cx="-4" cy="8" r="8" fill="#7D1820" />
+            </g>
+
+            <!-- Pengikat Bunga & Mutiara Kanan (Muncul saat Tirai Tersibak) -->
+            <g class="curtain-tieback-right" transform="translate(398, 308)">
+              <path d="M0 0 Q-18 36 -6 70" stroke="#FAF8F5" stroke-width="1.2" fill="none" />
+              <circle cx="-8" cy="20" r="3.5" fill="url(#pearlGrad)" />
+              <circle cx="-11" cy="38" r="4" fill="url(#pearlGrad)" />
+              <circle cx="-8" cy="56" r="3.5" fill="url(#pearlGrad)" />
+              <path d="M4 -8 C16 -26, -4 -34, -10 -18 C-14 -6, -2 2, 4 -8 Z" fill="#660F14" />
+              <circle cx="-8" cy="2" r="9" fill="#C97B84" />
+              <circle cx="-8" cy="2" r="5" fill="#E29CA4" />
+              <circle cx="4" cy="8" r="8" fill="#7D1820" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Tipografi Tengah: Save the Date & Tanggal Pernikahan 3D (Berada di Dalam / Di Balik Tirai) -->
+        <div class="text-center my-auto py-4 reveal-item relative z-10">
+          <h2 class="font-script text-[60px] leading-[1.05] text-[#FAF8F5] text-3d-light">
+            Save the Date
+          </h2>
+
+          <div class="mt-4 space-y-0.5">
+            <p class="font-serif-classic text-[22px] tracking-[0.16em] uppercase text-[#FAF8F5]/95 text-3d-light">
+              Sabtu
+            </p>
+            <p class="font-serif-classic text-[80px] leading-[0.95] font-bold text-[#FAF8F5] text-3d-light">
+              21
+            </p>
+            <p class="font-serif-classic text-[25px] tracking-[0.12em] text-[#FAF8F5]/95 pt-1 text-3d-light">
+              Agustus 2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Countdown Timer Real-Time 3D Timbul (Merah Maroon #63181E) -->
+        <div class="w-full max-w-[350px] mx-auto reveal-item reveal-delay-1 relative z-30">
+          <div class="relative embossed-maroon-card px-4 py-4">
+            <svg class="absolute -top-3 -right-3 w-8 h-8 text-[#FAF8F5] pointer-events-none drop-shadow" viewBox="0 0 32 32" fill="none">
+              <path d="M16 2 L18 14 L30 16 L18 18 L16 30 L14 18 L2 16 L14 14 Z" fill="currentColor" opacity="0.92" />
+            </svg>
+
+            <div class="grid grid-cols-7 items-center text-center text-[#FAF8F5]">
+              <div class="col-span-1">
+                <span id="cd-days" class="block font-serif-classic text-[29px] font-bold leading-none text-3d-light">000</span>
+                <span class="block text-[9px] uppercase tracking-widest text-[#FAF8F5]/75 mt-1.5">Hari</span>
+              </div>
+              <span class="font-serif-classic text-2xl font-bold text-[#FAF8F5]/70 -mt-3">:</span>
+
+              <div class="col-span-1">
+                <span id="cd-hours" class="block font-serif-classic text-[29px] font-bold leading-none text-3d-light">00</span>
+                <span class="block text-[9px] uppercase tracking-widest text-[#FAF8F5]/75 mt-1.5">Jam</span>
+              </div>
+              <span class="font-serif-classic text-2xl font-bold text-[#FAF8F5]/70 -mt-3">:</span>
+
+              <div class="col-span-1">
+                <span id="cd-minutes" class="block font-serif-classic text-[29px] font-bold leading-none text-3d-light">00</span>
+                <span class="block text-[9px] uppercase tracking-widest text-[#FAF8F5]/75 mt-1.5">Menit</span>
+              </div>
+              <span class="font-serif-classic text-2xl font-bold text-[#FAF8F5]/70 -mt-3">:</span>
+
+              <div class="col-span-1">
+                <span id="cd-seconds" class="block font-serif-classic text-[29px] font-bold leading-none text-3d-light">00</span>
+                <span class="block text-[9px] uppercase tracking-widest text-[#FAF8F5]/75 mt-1.5">Detik</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 5: RINCIAN ACARA & LOKASI (ORNATE MAROON MEDALLION + JANUR KUNING)
+           ====================================================================== -->
+      <section id="section-event" class="min-h-[100dvh] flex flex-col justify-between items-center px-5 pb-16 pt-16 relative overflow-hidden">
+        <!-- Dekorasi Sisi Kiri & Kanan: Lengkungan Janur Kuning Tradisional + Bunga Merah -->
+        <div id="el-janur-decor" class="absolute inset-0 pointer-events-none select-none z-10 sway-botanical">
+          <svg class="w-full h-full block drop-shadow-[0_12px_18px_rgba(0,0,0,0.75)]" preserveAspectRatio="none" viewBox="0 0 430 760" fill="none">
+            <defs>
+              <linearGradient id="janurGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9A8924" />
+                <stop offset="50%" stop-color="#E5D554" />
+                <stop offset="100%" stop-color="#9A8924" />
+              </linearGradient>
+              <radialGradient id="redFlowerGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#D92B3A" />
+                <stop offset="55%" stop-color="#9E111E" />
+                <stop offset="100%" stop-color="#5E0810" />
+              </radialGradient>
+            </defs>
+
+            <!-- Lengkungan Batang Janur Kiri Menyusuri Sisi Kiri Layar -->
+            <path d="M145 0 Q-16 250 18 650" stroke="url(#janurGrad)" stroke-width="7.5" fill="none" />
+            <path d="M137 0 Q-24 250 10 650" stroke="#F4E878" stroke-width="2.2" fill="none" opacity="0.88" />
+            <!-- Helai Anyaman Janur Sisi Kiri -->
+            <path d="M105 42 L138 66 M78 96 L112 120 M55 154 L90 176 M38 214 L74 234 M26 276 L62 294 M18 340 L54 356 M14 405 L50 420 M14 470 L48 482 M16 535 L48 545 M18 598 L46 606" stroke="#D4C446" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M90 68 L120 90 M66 124 L98 146 M46 184 L80 204 M31 245 L66 263 M21 308 L56 324 M15 372 L50 386 M14 438 L48 450 M15 502 L48 512 M17 566 L46 575" stroke="#F7EC8B" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Lengkungan Batang Janur Kanan Menyusuri Sisi Kanan Layar -->
+            <path d="M285 0 Q446 250 412 650" stroke="url(#janurGrad)" stroke-width="7.5" fill="none" />
+            <path d="M293 0 Q454 250 420 650" stroke="#F4E878" stroke-width="2.2" fill="none" opacity="0.88" />
+            <!-- Helai Anyaman Janur Sisi Kanan -->
+            <path d="M325 42 L292 66 M352 96 L318 120 M375 154 L340 176 M392 214 L356 234 M404 276 L368 294 M412 340 L376 356 M416 405 L380 420 M416 470 L382 482 M414 535 L382 545 M412 598 L384 606" stroke="#D4C446" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M340 68 L310 90 M364 124 L332 146 M384 184 L350 204 M399 245 L364 263 M409 308 L374 324 M415 372 L380 386 M416 438 L382 450 M415 502 L382 512 M413 566 L384 575" stroke="#F7EC8B" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Rangkaian Bunga Merah pada Lengkungan Janur Kiri -->
+            <g transform="translate(36, 225)">
+              <path d="M0 0 C-22 -14, -26 -34, -8 -36 C6 -36, 10 -14, 0 0 Z" fill="#14331E" />
+              <path d="M0 0 C18 -16, 36 -10, 30 6 C24 18, 6 10, 0 0 Z" fill="#1B3B24" />
+              <circle cx="0" cy="0" r="15" fill="url(#redFlowerGrad)" />
+              <circle cx="0" cy="0" r="7" fill="#FF6B78" opacity="0.55" />
+              <circle cx="-13" cy="14" r="11" fill="url(#redFlowerGrad)" />
+              <circle cx="13" cy="-12" r="10" fill="url(#redFlowerGrad)" />
+            </g>
+            <g transform="translate(16, 465)">
+              <path d="M0 0 C-18 -14, -18 -34, -2 -34 C12 -34, 12 -14, 0 0 Z" fill="#14331E" />
+              <circle cx="0" cy="0" r="14" fill="url(#redFlowerGrad)" />
+              <circle cx="0" cy="0" r="6" fill="#FF6B78" opacity="0.55" />
+              <circle cx="11" cy="14" r="10" fill="url(#redFlowerGrad)" />
+            </g>
+
+            <!-- Rangkaian Bunga Merah pada Lengkungan Janur Kanan -->
+            <g transform="translate(394, 225)">
+              <path d="M0 0 C22 -14, 26 -34, 8 -36 C-6 -36, -10 -14, 0 0 Z" fill="#14331E" />
+              <path d="M0 0 C-18 -16, -36 -10, -30 6 C-24 18, -6 10, 0 0 Z" fill="#1B3B24" />
+              <circle cx="0" cy="0" r="15" fill="url(#redFlowerGrad)" />
+              <circle cx="0" cy="0" r="7" fill="#FF6B78" opacity="0.55" />
+              <circle cx="13" cy="14" r="11" fill="url(#redFlowerGrad)" />
+              <circle cx="-13" cy="-12" r="10" fill="url(#redFlowerGrad)" />
+            </g>
+            <g transform="translate(414, 465)">
+              <path d="M0 0 C18 -14, 18 -34, 2 -34 C-12 -34, -12 -14, 0 0 Z" fill="#14331E" />
+              <circle cx="0" cy="0" r="14" fill="url(#redFlowerGrad)" />
+              <circle cx="0" cy="0" r="6" fill="#FF6B78" opacity="0.55" />
+              <circle cx="-11" cy="14" r="10" fill="url(#redFlowerGrad)" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bingkai Medali Raksasa Berlekuk Warna Merah Maroon Tua (#660F14) 3D Timbul -->
+        <div class="w-full max-w-[366px] mx-auto my-auto tilt-3d-wrap reveal-item">
+          <div class="tilt-3d-card relative py-12 px-7 text-center">
+            <!-- SVG Bingkai Medali Kubah/Oval Berlekuk + Filigree Klasik -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_24px_42px_rgba(0,0,0,0.88)]" preserveAspectRatio="none" viewBox="0 0 360 440" fill="none">
+              <defs>
+                <linearGradient id="maroonMedallionGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#83161E" />
+                  <stop offset="50%" stop-color="#660F14" />
+                  <stop offset="100%" stop-color="#45070B" />
+                </linearGradient>
+              </defs>
+              <!-- Bentuk Kubah Oval Berlekuk -->
+              <path
+                d="M180 10
+                   C225 10, 245 34, 285 48
+                   C325 62, 348 102, 348 158
+                   L348 282
+                   C348 338, 325 378, 285 392
+                   C245 406, 225 430, 180 430
+                   C135 430, 115 406, 75 392
+                   C35 378, 12 338, 12 282
+                   L12 158
+                   C12 102, 35 62, 75 48
+                   C115 34, 135 10, 180 10 Z"
+                fill="url(#maroonMedallionGrad)"
+                stroke="rgba(250, 248, 245, 0.35)"
+                stroke-width="2"
+              />
+              <!-- Garis Ukiran Filigree Dalam -->
+              <path
+                d="M180 22
+                   C220 22, 238 44, 275 57
+                   C312 70, 334 106, 334 160
+                   L334 280
+                   C334 334, 312 370, 275 383
+                   C238 396, 220 418, 180 418
+                   C140 418, 122 396, 85 383
+                   C48 370, 26 334, 26 280
+                   L26 160
+                   C26 106, 48 70, 85 57
+                   C122 44, 140 22, 180 22 Z"
+                stroke="#D4C446"
+                stroke-width="1.3"
+                stroke-dasharray="5 3"
+                opacity="0.78"
+              />
+            </svg>
+
+            <!-- Buket Bunga Maroon-Pink Sudut Kiri Atas Medali -->
+            <svg class="absolute -top-5 -left-4 w-28 h-28 pointer-events-none z-20 drop-shadow-[0_10px_14px_rgba(0,0,0,0.75)]" viewBox="0 0 120 120" fill="none">
+              <path d="M55 60 C32 46, 22 24, 36 14 C50 6, 64 28, 55 60 Z" fill="#1B3B24" />
+              <path d="M46 66 C20 64, 10 44, 22 32 C34 22, 48 42, 46 66 Z" fill="#14331E" />
+              <circle cx="48" cy="46" r="14" fill="#C97B84" />
+              <circle cx="48" cy="46" r="8" fill="#E6A4AC" />
+              <circle cx="30" cy="62" r="11" fill="#8B1820" />
+              <circle cx="64" cy="32" r="10" fill="#D98F98" />
+              <circle cx="38" cy="30" r="7" fill="#FAF8F5" />
+            </svg>
+
+            <!-- Buket Bunga Maroon-Pink Sudut Kanan Bawah Medali -->
+            <svg class="absolute -bottom-5 -right-4 w-28 h-28 pointer-events-none z-20 drop-shadow-[0_10px_14px_rgba(0,0,0,0.75)]" viewBox="0 0 120 120" fill="none">
+              <path d="M65 60 C88 74, 98 96, 84 106 C70 114, 56 92, 65 60 Z" fill="#1B3B24" />
+              <path d="M74 54 C100 56, 110 76, 98 88 C86 98, 72 78, 74 54 Z" fill="#14331E" />
+              <circle cx="72" cy="74" r="14" fill="#C97B84" />
+              <circle cx="72" cy="74" r="8" fill="#E6A4AC" />
+              <circle cx="90" cy="58" r="11" fill="#8B1820" />
+              <circle cx="56" cy="88" r="10" fill="#D98F98" />
+              <circle cx="82" cy="90" r="7" fill="#FAF8F5" />
+            </svg>
+
+            <!-- Konten Teks Akad Nikah, Resepsi Pernikahan, & Alamat di Dalam Medali -->
+            <div class="relative z-10 text-[#FAF8F5] space-y-5">
+              <div>
+                <h3 class="font-serif-classic text-[26px] font-bold tracking-wide text-3d-light">
+                  Akad Nikah
+                </h3>
+                <p class="text-[14px] font-medium text-[#FAF8F5]/95 mt-1">
+                  Pukul 08.00 - 10.00 WIB
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center gap-2 opacity-65">
+                <span class="w-10 h-[1px] bg-[#D4C446]"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-[#D4C446]"></span>
+                <span class="w-10 h-[1px] bg-[#D4C446]"></span>
+              </div>
+
+              <div>
+                <h3 class="font-serif-classic text-[26px] font-bold tracking-wide text-3d-light">
+                  Resepsi Pernikahan
+                </h3>
+                <p class="text-[14px] font-medium text-[#FAF8F5]/95 mt-1">
+                  Pukul 11.00 - 14.00 WIB
+                </p>
+              </div>
+
+              <!-- Lokasi Acara -->
+              <!-- GANTI ALAMAT GEDUNG / LOKASI ACARA -->
+              <div class="pt-1 border-t border-[#FAF8F5]/20 max-w-[250px] mx-auto">
+                <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#D4C446] font-semibold">
+                  Lokasi Acara
+                </p>
+                <p class="text-[12.5px] font-semibold text-[#FAF8F5] mt-1">
+                  Gedung Serbaguna Pangalengan
+                </p>
+                <p class="text-[11px] leading-relaxed text-[#FAF8F5]/85 mt-0.5">
+                  Jl. Raya Pangalengan No. 45, Kab. Bandung, Jawa Barat
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Kapsul Google Maps -->
+        <!-- GANTI LINK GOOGLE MAPS -->
+        <div class="mt-5 reveal-item reveal-delay-1 z-10">
+          <a
+            id="event-maps-link"
+            href="https://maps.google.com/?q=Pangalengan,Kabupaten+Bandung"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pill-btn-3d"
+          >
+            <svg class="w-4 h-4 text-[#D4C446]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Google Maps</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 6: PENGIRIMAN HADIAH (CLEAN EXPANDABLE CARD)
+           ====================================================================== -->
+      <section id="section-gift" class="min-h-[100dvh] flex flex-col justify-center px-5 py-16 relative overflow-hidden">
+        <!-- Header Section Hadiah -->
+        <div class="text-center mb-6 reveal-item">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#D4C446] font-medium mb-1">
+            Wedding Gift
+          </p>
+          <h2 class="font-script text-[48px] leading-[1.08] text-[#FAF8F5] text-3d-light">
+            Kirim Kado
+          </h2>
+          <p class="text-[12px] leading-[1.65] text-[#FAF8F5]/90 max-w-[335px] mx-auto mt-1.5 font-light">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Apabila berkenan memberikan tanda kasih berupa kado pernikahan, Anda dapat mengirimkannya ke alamat berikut atau melihat referensi hadiah di dalam kartu:
+          </p>
+        </div>
+
+        <!-- Kartu Utama 3D: Alamat Pengiriman + Tombol Buka Referensi Kado di Dalam Kartu -->
+        <div class="tilt-3d-wrap reveal-item reveal-delay-1">
+          <div class="tilt-3d-card embossed-cream-card p-5">
+            <!-- Bagian 1: Alamat Pengiriman Kado Fisik -->
+            <!-- GANTI ALAMAT PENGIRIMAN KADO -->
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#14331E] text-[#D4C446] text-[10px] font-semibold tracking-wider uppercase mb-1.5">
+                Alamat Pengiriman Kado
+              </span>
+              <p class="text-xs font-bold text-[#2C1E16]">Penerima: Sinta Nurhiba / Gilang Ramadan</p>
+              <p class="text-[11.5px] leading-relaxed text-[#2C1E16]/85 mt-1">
+                Jl. Raya Pangalengan No. 45, RT 02 / RW 05, Kec. Pangalengan, Kab. Bandung, Jawa Barat 40378 (0812-3456-7890)
+              </p>
+              <button
+                type="button"
+                data-copy-text="Sinta Nurhiba / Gilang Ramadan - Jl. Raya Pangalengan No. 45, RT 02 / RW 05, Kec. Pangalengan, Kab. Bandung, Jawa Barat 40378 (0812-3456-7890)"
+                class="copy-trigger-btn mt-3 w-full py-2.5 rounded-full btn-maroon-3d text-[11.5px] font-semibold tracking-wide"
+              >
+                Salin Alamat Pengiriman
+              </button>
+            </div>
+
+            <!-- Pemisah Halus di Dalam Kartu -->
+            <div class="my-4 border-t border-dashed border-[#2C1E16]/25"></div>
+
+            <!-- Bagian 2: Kartu Trigger Ringkas untuk Membuka List Referensi Kado -->
+            <div>
+              <button
+                id="toggle-wishlist-card-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="wishlist-drawer-panel"
+                class="w-full rounded-2xl bg-[#14331E] text-[#FAF8F5] p-3.5 flex items-center justify-between gap-3 border border-[#D4C446]/40 shadow-[0_8px_18px_rgba(0,0,0,0.28)] transition-all hover:brightness-110"
+              >
+                <div class="flex items-center gap-3 text-left">
+                  <div class="w-10 h-10 rounded-xl bg-[#D4C446]/15 border border-[#D4C446]/40 text-[#D4C446] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-[#FAF8F5]">Pilihan Referensi Kado</p>
+                    <p id="wishlist-count-subtitle" class="text-[10.5px] text-[#D4C446] mt-0.5">Ketuk untuk lihat 4 pilihan &amp; link Shopee</p>
+                  </div>
+                </div>
+                <span id="wishlist-chevron-icon" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-[#D4C446] transition-transform duration-500">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </button>
+
+              <!-- Panel Daftar Referensi Kado Dinamis di Dalam Kartu (Expandable) -->
+              <div
+                id="wishlist-drawer-panel"
+                class="hidden mt-3 space-y-2.5 pt-1"
+              >
+                <!-- Dirender otomatis oleh JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 7: PESAN & DOA RESTU TAMU + UCAPAN TERIMA KASIH PENUTUP
+           ====================================================================== -->
+      <section id="section-wishes" class="min-h-[100dvh] flex flex-col justify-between px-5 py-16 relative overflow-hidden">
+        <!-- Header Form Ucapan -->
+        <div class="text-center mb-6 reveal-item">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#D4C446] font-medium mb-1">
+            Wishes &amp; RSVP
+          </p>
+          <h2 class="font-script text-[48px] leading-[1.08] text-[#FAF8F5] text-3d-light">
+            Doa &amp; Ucapan
+          </h2>
+          <p class="text-[12px] leading-[1.6] text-[#FAF8F5]/85 max-w-[320px] mx-auto mt-1 font-light">
+            Tuliskan pesan hangat, harapan, serta konfirmasi kehadiran Anda untuk kedua mempelai.
+          </p>
+        </div>
+
+        <!-- Form Input Ucapan Tamu (Kartu Krim 3D Timbul) -->
+        <form id="wishes-form" class="embossed-cream-card p-5 space-y-3.5 reveal-item reveal-delay-1">
+          <div>
+            <label for="wish-name" class="block text-[11px] font-bold uppercase tracking-wider text-[#2C1E16]/80 mb-1">
+              Nama Anda
+            </label>
+            <input
+              id="wish-name"
+              type="text"
+              required
+              placeholder="Masukkan nama lengkap Anda"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#2C1E16]/20 text-xs text-[#2C1E16] focus:outline-none focus:border-[#660F14] shadow-inner"
+            />
+          </div>
+
+          <div>
+            <label for="wish-attendance" class="block text-[11px] font-bold uppercase tracking-wider text-[#2C1E16]/80 mb-1">
+              Konfirmasi Kehadiran
+            </label>
+            <select
+              id="wish-attendance"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#2C1E16]/20 text-xs text-[#2C1E16] focus:outline-none focus:border-[#660F14] shadow-inner"
+            >
+              <option value="Hadir">InsyaAllah Hadir</option>
+              <option value="Masih Ragu">Masih Ragu / Diusahakan</option>
+              <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="wish-message" class="block text-[11px] font-bold uppercase tracking-wider text-[#2C1E16]/80 mb-1">
+              Pesan &amp; Doa Restu
+            </label>
+            <textarea
+              id="wish-message"
+              rows="3"
+              required
+              placeholder="Tuliskan doa terbaik untuk Gilang & Sinta..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#2C1E16]/20 text-xs text-[#2C1E16] focus:outline-none focus:border-[#660F14] shadow-inner resize-none"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-full btn-maroon-3d text-xs font-semibold tracking-wide">
+            Kirim Ucapan &amp; Doa
+          </button>
+        </form>
+
+        <!-- Daftar Dinding Ucapan Tamu (Live Guestbook 3D) -->
+        <div class="mt-5 reveal-item reveal-delay-2">
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <span class="text-xs font-semibold text-[#FAF8F5]">Ucapan dari Tamu Undangan</span>
+            <span id="wishes-count-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#14331E] border border-[#D4C446]/40 text-[#D4C446]">
+              0 Ucapan
+            </span>
+          </div>
+          <div id="wishes-list" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1 guestbook-scroll">
+            <!-- Diisi otomatis via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Penutup & Ucapan Terima Kasih Mempelai (Kartu Medali 3D Timbul) -->
+        <div class="mt-10 pt-4 text-center reveal-item reveal-delay-3">
+          <div class="embossed-emerald-card p-6 relative overflow-hidden">
+            <p class="font-serif-classic text-[15px] leading-[1.7] text-[#FAF8F5]/95 italic">
+              “Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.”
+            </p>
+            <p class="text-[12px] font-semibold text-[#D4C446] mt-3 tracking-wide">
+              Wassalamu’alaikum Warahmatullahi Wabarakatuh
+            </p>
+
+            <div class="my-4 flex items-center justify-center gap-2 opacity-60">
+              <span class="w-10 h-[1px] bg-[#D4C446]"></span>
+              <span class="w-1.5 h-1.5 rotate-45 bg-[#D4C446]"></span>
+              <span class="w-10 h-[1px] bg-[#D4C446]"></span>
+            </div>
+
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#FAF8F5]/75">
+              Kami yang berbahagia,
+            </p>
+            <h3 class="font-script text-[42px] leading-tight text-[#FAF8F5] text-3d-light mt-1">
+              Gilang &amp; Sinta
+            </h3>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: GOOGLE DRIVE LOADER, CUSTOM LINK GENERATOR, 3D TILT & COUNTDOWN
+       ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ------------------------------------------------------------------------
+         0. HELPER KONVERSI OTOMATIS LINK GOOGLE DRIVE KE DIRECT IMAGE URL
+         ------------------------------------------------------------------------ */
+      function normalizeImageUrl(rawUrl) {
+        if (!rawUrl) return '';
+        const trimmed = rawUrl.trim();
+        const driveMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+          return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w1600`;
+        }
+        return trimmed;
+      }
+
+      /* ------------------------------------------------------------------------
+         0A. MULTI-ENDPOINT GOOGLE DRIVE LOADER & DETEKTOR IZIN RESTRICTED
+         ------------------------------------------------------------------------ */
+      const driveImages = document.querySelectorAll('img.gdrive-asset');
+      const helperBanner = document.getElementById('drive-helper-banner');
+      let restrictedDetected = false;
+
+      driveImages.forEach((img) => {
+        const fileId = img.getAttribute('data-drive-id');
+        if (!fileId) return;
+
+        const candidateUrls = [
+          `https://lh3.googleusercontent.com/d/${fileId}=w1600`,
+          `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`,
+          `https://drive.google.com/uc?export=view&id=${fileId}`
+        ];
+
+        let attempt = 0;
+        img.addEventListener('error', function handleImgError() {
+          attempt += 1;
+          if (attempt < candidateUrls.length) {
+            img.src = candidateUrls[attempt];
+          } else {
+            img.removeEventListener('error', handleImgError);
+            img.style.display = 'none';
+            if (!restrictedDetected) {
+              restrictedDetected = true;
+              if (helperBanner) helperBanner.classList.remove('hidden');
+            }
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         0B. HANDLER MODAL UNGGAH FOTO LOKAL SEMENTARA
+         ------------------------------------------------------------------------ */
+      const openUploaderBtn = document.getElementById('open-local-uploader-btn');
+      const dismissBannerBtn = document.getElementById('dismiss-drive-banner-btn');
+      const uploaderModal = document.getElementById('local-uploader-modal');
+      const closeUploaderBtn = document.getElementById('close-uploader-modal-btn');
+      const doneUploaderBtn = document.getElementById('done-uploader-modal-btn');
+      const localInputs = document.querySelectorAll('.local-file-input');
+
+      if (openUploaderBtn && uploaderModal) {
+        openUploaderBtn.addEventListener('click', () => uploaderModal.classList.remove('hidden'));
+      }
+      if (dismissBannerBtn && helperBanner) {
+        dismissBannerBtn.addEventListener('click', () => helperBanner.classList.add('hidden'));
+      }
+      if (closeUploaderBtn && uploaderModal) {
+        closeUploaderBtn.addEventListener('click', () => uploaderModal.classList.add('hidden'));
+      }
+      if (doneUploaderBtn && uploaderModal) {
+        doneUploaderBtn.addEventListener('click', () => {
+          uploaderModal.classList.add('hidden');
+          if (helperBanner) helperBanner.classList.add('hidden');
+        });
+      }
+
+      localInputs.forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          const targetId = input.getAttribute('data-target');
+          const targetImg = document.getElementById(targetId);
+          if (file && targetImg) {
+            targetImg.src = URL.createObjectURL(file);
+            targetImg.style.display = 'block';
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         0C. FITUR CUSTOM LINK & KUSTOMISASI ASET (?admin=true / TAP 3X JUDUL)
+         ------------------------------------------------------------------------ */
+      const urlParams = new URLSearchParams(window.location.search);
+      const isAdminMode = urlParams.get('admin') === 'true';
+      const openCustomizerBtn = document.getElementById('open-customizer-btn');
+      const bottomLeftSpacer = document.getElementById('bottom-left-spacer');
+      const customizerModal = document.getElementById('customizer-modal');
+      const closeCustomizerBtn = document.getElementById('close-customizer-btn');
+      const coverHeaderTrigger = document.getElementById('cover-header-trigger');
+
+      const customGuestInput = document.getElementById('custom-guest-input');
+      const generatedGuestUrlEl = document.getElementById('generated-guest-url');
+      const copyGeneratedUrlBtn = document.getElementById('copy-generated-url-btn');
+      const shareWaGuestBtn = document.getElementById('share-wa-guest-btn');
+
+      function updateGeneratedGuestUrl() {
+        if (!generatedGuestUrlEl) return;
+        const guestName = (customGuestInput && customGuestInput.value.trim()) || 'Tamu Undangan';
+        const baseUrl = window.location.origin + window.location.pathname;
+        const nextUrl = `${baseUrl}?to=${encodeURIComponent(guestName)}`;
+        generatedGuestUrlEl.textContent = nextUrl;
+        return nextUrl;
+      }
+
+      if (customGuestInput) {
+        customGuestInput.addEventListener('input', updateGeneratedGuestUrl);
+      }
+
+      if (copyGeneratedUrlBtn) {
+        copyGeneratedUrlBtn.addEventListener('click', () => {
+          const link = updateGeneratedGuestUrl();
+          copyTextFallback(link, 'Link undangan tamu berhasil disalin!');
+        });
+      }
+
+      if (shareWaGuestBtn) {
+        shareWaGuestBtn.addEventListener('click', () => {
+          const guestName = (customGuestInput && customGuestInput.value.trim()) || 'Tamu Undangan';
+          const link = updateGeneratedGuestUrl();
+          const message = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guestName}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n\n*Gilang & Sinta*\nSabtu, 21 Agustus 2027\n\nInfo lengkap & konfirmasi kehadiran dapat diakses melalui tautan berikut:\n${link}\n\nMerupakan suatu kehormatan bagi kami apabila berkenan hadir. Terima kasih.`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      function showAdminButton() {
+        if (openCustomizerBtn) openCustomizerBtn.classList.remove('hidden');
+        if (bottomLeftSpacer) bottomLeftSpacer.classList.add('hidden');
+      }
+
+      if (isAdminMode) {
+        showAdminButton();
+      }
+
+      // Rahasia: Ketuk judul "The Wedding of Gilang & Sinta" 3 kali untuk memunculkan tombol Custom Link
+      let headerTapCount = 0;
+      let headerTapTimer = null;
+      if (coverHeaderTrigger) {
+        coverHeaderTrigger.addEventListener('click', () => {
+          headerTapCount += 1;
+          clearTimeout(headerTapTimer);
+          headerTapTimer = setTimeout(() => {
+            headerTapCount = 0;
+          }, 900);
+          if (headerTapCount >= 3) {
+            showAdminButton();
+            showToast('Mode Custom Link diaktifkan!');
+            headerTapCount = 0;
+          }
+        });
+      }
+
+      if (openCustomizerBtn && customizerModal) {
+        openCustomizerBtn.addEventListener('click', () => {
+          customizerModal.classList.remove('hidden');
+          updateGeneratedGuestUrl();
+        });
+      }
+      if (closeCustomizerBtn && customizerModal) {
+        closeCustomizerBtn.addEventListener('click', () => customizerModal.classList.add('hidden'));
+      }
+
+      // Navigasi Tab di Modal Customizer
+      const tabGuestBtn = document.getElementById('tab-guest-link-btn');
+      const tabGiftsAdminBtn = document.getElementById('tab-gifts-admin-btn');
+      const tabAssetBtn = document.getElementById('tab-asset-link-btn');
+      const panelGuest = document.getElementById('panel-guest-link');
+      const panelGiftsAdmin = document.getElementById('panel-gifts-admin');
+      const panelAsset = document.getElementById('panel-asset-link');
+
+      function switchAdminTab(activeTab) {
+        const tabs = [
+          { btn: tabGuestBtn, panel: panelGuest, key: 'guest' },
+          { btn: tabGiftsAdminBtn, panel: panelGiftsAdmin, key: 'gifts' },
+          { btn: tabAssetBtn, panel: panelAsset, key: 'assets' }
+        ];
+        tabs.forEach((t) => {
+          if (!t.btn || !t.panel) return;
+          if (t.key === activeTab) {
+            t.btn.classList.add('bg-[#660F14]', 'text-white', 'shadow');
+            t.btn.classList.remove('text-white/75');
+            t.panel.classList.remove('hidden');
+          } else {
+            t.btn.classList.remove('bg-[#660F14]', 'text-white', 'shadow');
+            t.btn.classList.add('text-white/75');
+            t.panel.classList.add('hidden');
+          }
+        });
+      }
+
+      if (tabGuestBtn) tabGuestBtn.addEventListener('click', () => switchAdminTab('guest'));
+      if (tabGiftsAdminBtn) tabGiftsAdminBtn.addEventListener('click', () => switchAdminTab('gifts'));
+      if (tabAssetBtn) tabAssetBtn.addEventListener('click', () => switchAdminTab('assets'));
+
+      // Customisasi Link Aset Gambar, Maps, & Hapus/Sembunyikan Elemen Website
+      const CUSTOM_ASSETS_KEY = 'gilang_sinta_custom_assets_v2';
+      const assetBgInput = document.getElementById('asset-bg-url');
+      const assetSintaInput = document.getElementById('asset-sinta-url');
+      const assetGilangInput = document.getElementById('asset-gilang-url');
+      const assetMapsInput = document.getElementById('asset-maps-url');
+      const applyAssetsBtn = document.getElementById('apply-custom-assets-btn');
+      const resetAssetsBtn = document.getElementById('reset-custom-assets-btn');
+      const adminElementsListEl = document.getElementById('admin-elements-list');
+
+      const manageableElements = [
+        { id: 'firefly-particles', selector: '.firefly-particle', label: 'Efek Kunang-Kunang Cahaya' },
+        { id: 'el-pearls-top', selector: '#el-pearls-top', label: 'Untaian Mutiara Atas (Section 2)' },
+        { id: 'el-pearls-bottom', selector: '#el-pearls-bottom', label: 'Untaian Mutiara Bawah (Section 3)' },
+        { id: 'save-date-curtain', selector: '#save-date-curtain', label: 'Tirai Gorden Hijau (Save the Date)' },
+        { id: 'el-janur-decor', selector: '#el-janur-decor', label: 'Dekorasi Janur Kuning & Bunga Merah' },
+        { id: 'section-gift', selector: '#section-gift', label: 'Section Kirim Kado (Wedding Gift)' },
+        { id: 'section-wishes', selector: '#section-wishes', label: 'Section Ucapan & Doa Restu' }
+      ];
+
+      let hiddenElementsMap = {};
+
+      function applyElementVisibility() {
+        manageableElements.forEach((item) => {
+          const isHidden = Boolean(hiddenElementsMap[item.id]);
+          document.querySelectorAll(item.selector).forEach((el) => {
+            if (isHidden) {
+              el.classList.add('hidden');
+            } else {
+              el.classList.remove('hidden');
+            }
+          });
+        });
+      }
+
+      function renderAdminElementsList() {
+        if (!adminElementsListEl) return;
+        adminElementsListEl.innerHTML = manageableElements
+          .map((item) => {
+            const isHidden = Boolean(hiddenElementsMap[item.id]);
+            return `
+              <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-black/35 border border-white/10">
+                <span class="text-[10.5px] ${isHidden ? 'line-through text-white/45' : 'text-white/90'}">${item.label}</span>
+                <button
+                  type="button"
+                  data-toggle-el="${item.id}"
+                  class="px-2.5 py-1 rounded-full text-[9.5px] font-semibold shrink-0 ${
+                    isHidden
+                      ? 'bg-[#1E7E34] text-white'
+                      : 'bg-[#83161E] text-white'
+                  }"
+                >
+                  ${isHidden ? '+ Tampilkan' : '🗑 Hapus'}
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        adminElementsListEl.querySelectorAll('[data-toggle-el]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const elId = btn.getAttribute('data-toggle-el');
+            hiddenElementsMap[elId] = !hiddenElementsMap[elId];
+            applyElementVisibility();
+            renderAdminElementsList();
+            saveAllAdminSettings(false);
+            showToast(hiddenElementsMap[elId] ? 'Elemen dihapus dari tampilan.' : 'Elemen ditampilkan kembali.');
+          });
+        });
+      }
+
+      function saveAllAdminSettings(showNotif = true) {
+        const payload = {
+          bg: assetBgInput ? assetBgInput.value.trim() : '',
+          sinta: assetSintaInput ? assetSintaInput.value.trim() : '',
+          gilang: assetGilangInput ? assetGilangInput.value.trim() : '',
+          maps: assetMapsInput ? assetMapsInput.value.trim() : '',
+          hiddenElements: hiddenElementsMap
+        };
+        localStorage.setItem(CUSTOM_ASSETS_KEY, JSON.stringify(payload));
+        if (showNotif) showToast('Pengaturan & link berhasil disimpan!');
+      }
+
+      function applyStoredCustomAssets() {
+        try {
+          const mapsLinkEl = document.getElementById('event-maps-link');
+          if (mapsLinkEl && assetMapsInput && !assetMapsInput.value) {
+            assetMapsInput.value = mapsLinkEl.getAttribute('href') || '';
+          }
+
+          const raw = localStorage.getItem(CUSTOM_ASSETS_KEY);
+          if (!raw) {
+            renderAdminElementsList();
+            return;
+          }
+          const data = JSON.parse(raw);
+          if (data.bg) {
+            const el = document.getElementById('img-bg-main');
+            if (el) { el.src = normalizeImageUrl(data.bg); el.style.display = 'block'; }
+            if (assetBgInput) assetBgInput.value = data.bg;
+          }
+          if (data.sinta) {
+            const el = document.getElementById('img-sinta');
+            if (el) { el.src = normalizeImageUrl(data.sinta); el.style.display = 'block'; }
+            if (assetSintaInput) assetSintaInput.value = data.sinta;
+          }
+          if (data.gilang) {
+            const el = document.getElementById('img-gilang');
+            if (el) { el.src = normalizeImageUrl(data.gilang); el.style.display = 'block'; }
+            if (assetGilangInput) assetGilangInput.value = data.gilang;
+          }
+          if (data.maps) {
+            if (mapsLinkEl) mapsLinkEl.href = data.maps;
+            if (assetMapsInput) assetMapsInput.value = data.maps;
+          }
+          if (data.hiddenElements && typeof data.hiddenElements === 'object') {
+            hiddenElementsMap = data.hiddenElements;
+            applyElementVisibility();
+          }
+        } catch (e) {
+          console.warn('Gagal memuat custom aset:', e);
+        }
+        renderAdminElementsList();
+      }
+
+      applyStoredCustomAssets();
+
+      if (applyAssetsBtn) {
+        applyAssetsBtn.addEventListener('click', () => {
+          saveAllAdminSettings(false);
+          applyStoredCustomAssets();
+          if (helperBanner) helperBanner.classList.add('hidden');
+          showToast('Link Maps, gambar & elemen berhasil diterapkan!');
+        });
+      }
+
+      if (resetAssetsBtn) {
+        resetAssetsBtn.addEventListener('click', () => {
+          localStorage.removeItem(CUSTOM_ASSETS_KEY);
+          localStorage.removeItem('gilang_sinta_custom_gifts_v1');
+          localStorage.removeItem('gilang_sinta_canva_elements_v1');
+          window.location.reload();
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         0C-2. TAMBAH, GESER (DRAG & DROP), UBAH UKURAN & HAPUS ELEMEN CANVA
+         ------------------------------------------------------------------------ */
+      const CANVA_ELEMENTS_KEY = 'gilang_sinta_canva_elements_v1';
+      let canvaElementsData = [];
+      try {
+        const savedCanva = localStorage.getItem(CANVA_ELEMENTS_KEY);
+        if (savedCanva) {
+          const parsed = JSON.parse(savedCanva);
+          if (Array.isArray(parsed)) canvaElementsData = parsed;
+        }
+      } catch (e) {
+        console.warn('Gagal memuat elemen Canva:', e);
+      }
+
+      const sectionNamesMap = {
+        'section-cover': 'Cover / Amplop',
+        'section-verse': 'Ayat QS Ar-Rum',
+        'section-couple': 'Profil Mempelai',
+        'section-date': 'Save the Date',
+        'section-event': 'Akad & Resepsi',
+        'section-gift': 'Kirim Kado',
+        'section-wishes': 'Ucapan & Penutup'
+      };
+
+      function saveCanvaElements() {
+        try {
+          localStorage.setItem(CANVA_ELEMENTS_KEY, JSON.stringify(canvaElementsData));
+        } catch (e) {
+          showToast('Ukuran file gambar terlalu besar untuk disimpan di browser. Gunakan link Drive/URL.');
+        }
+      }
+
+      function enableElementDragging(domEl, itemObj) {
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = itemObj.x;
+        let origTop = itemObj.y;
+
+        function onPointerDown(e) {
+          if (!document.body.classList.contains('canva-drag-mode')) return;
+          e.preventDefault();
+          e.stopPropagation();
+          isDragging = true;
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          startX = clientX;
+          startY = clientY;
+          origLeft = itemObj.x;
+          origTop = itemObj.y;
+        }
+
+        function onPointerMove(e) {
+          if (!isDragging) return;
+          e.preventDefault();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          const dx = clientX - startX;
+          const dy = clientY - startY;
+          itemObj.x = Math.round(origLeft + dx);
+          itemObj.y = Math.round(origTop + dy);
+          domEl.style.left = itemObj.x + 'px';
+          domEl.style.top = itemObj.y + 'px';
+        }
+
+        function onPointerUp() {
+          if (!isDragging) return;
+          isDragging = false;
+          saveCanvaElements();
+          renderCanvaAdminList();
+        }
+
+        domEl.addEventListener('mousedown', onPointerDown);
+        domEl.addEventListener('touchstart', onPointerDown, { passive: false });
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('touchmove', onPointerMove, { passive: false });
+        window.addEventListener('mouseup', onPointerUp);
+        window.addEventListener('touchend', onPointerUp);
+      }
+
+      function renderCanvaElementsOnPage() {
+        document.querySelectorAll('.canva-custom-element').forEach((el) => el.remove());
+
+        canvaElementsData.forEach((item) => {
+          const sectionEl = document.getElementById(item.sectionId);
+          if (!sectionEl) return;
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'canva-custom-element';
+          wrapper.setAttribute('data-canva-id', item.id);
+          wrapper.style.left = item.x + 'px';
+          wrapper.style.top = item.y + 'px';
+          wrapper.style.width = item.width + 'px';
+          wrapper.style.zIndex = String(item.zIndex || 25);
+
+          const badge = document.createElement('span');
+          badge.className = 'canva-drag-badge';
+          badge.textContent = `✥ ${item.label}`;
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.label;
+
+          wrapper.appendChild(badge);
+          wrapper.appendChild(img);
+          sectionEl.appendChild(wrapper);
+
+          enableElementDragging(wrapper, item);
+        });
+      }
+
+      function renderCanvaAdminList() {
+        const listEl = document.getElementById('canva-elements-list');
+        if (!listEl) return;
+
+        if (canvaElementsData.length === 0) {
+          listEl.innerHTML = `<p class="text-[10px] text-white/55 italic text-center py-1">Belum ada elemen Canva yang dipasang.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = canvaElementsData
+          .map((item) => {
+            const secName = sectionNamesMap[item.sectionId] || item.sectionId;
+            return `
+              <div class="p-2 rounded-lg bg-black/45 border border-white/15 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[10.5px] font-bold text-white truncate">${escapeHtml(item.label)}</p>
+                    <p class="text-[9.5px] text-[#D4C446]">${escapeHtml(secName)} • Posisi (${item.x}, ${item.y})</p>
+                  </div>
+                  <button type="button" data-del-canva="${escapeHtml(item.id)}" class="px-2 py-0.5 rounded-full bg-[#83161E] text-[9px] text-white shrink-0">
+                    🗑 Hapus
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[9.5px] text-white/75">Ukuran:</span>
+                  <input
+                    type="range"
+                    min="30"
+                    max="400"
+                    value="${item.width}"
+                    data-resize-canva="${escapeHtml(item.id)}"
+                    class="flex-1 accent-[#D4C446] h-1.5"
+                  />
+                  <span class="text-[9.5px] text-white/85 w-9 text-right">${item.width}px</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-del-canva]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-canva');
+            canvaElementsData = canvaElementsData.filter((el) => el.id !== id);
+            saveCanvaElements();
+            renderCanvaElementsOnPage();
+            renderCanvaAdminList();
+            showToast('Elemen Canva dihapus.');
+          });
+        });
+
+        listEl.querySelectorAll('[data-resize-canva]').forEach((slider) => {
+          slider.addEventListener('input', (e) => {
+            const id = slider.getAttribute('data-resize-canva');
+            const newW = parseInt(e.target.value, 10) || 120;
+            const targetObj = canvaElementsData.find((el) => el.id === id);
+            if (targetObj) {
+              targetObj.width = newW;
+              const domEl = document.querySelector(`.canva-custom-element[data-canva-id="${id}"]`);
+              if (domEl) domEl.style.width = newW + 'px';
+              if (slider.nextElementSibling) slider.nextElementSibling.textContent = newW + 'px';
+            }
+          });
+          slider.addEventListener('change', () => {
+            saveCanvaElements();
+          });
+        });
+      }
+
+      const addCanvaElementBtn = document.getElementById('add-canva-element-btn');
+      const canvaFileInput = document.getElementById('canva-file-input');
+
+      if (addCanvaElementBtn) {
+        addCanvaElementBtn.addEventListener('click', () => {
+          const sectionId = document.getElementById('canva-section-select').value;
+          const widthVal = parseInt(document.getElementById('canva-width-input').value, 10) || 130;
+          const labelVal = document.getElementById('canva-label-input').value.trim() || `Elemen Canva #${canvaElementsData.length + 1}`;
+          const urlVal = document.getElementById('canva-url-input').value.trim();
+          const fileObj = canvaFileInput && canvaFileInput.files && canvaFileInput.files[0];
+
+          function commitNewCanvaElement(finalSrc) {
+            const newEl = {
+              id: 'canva-' + Date.now(),
+              sectionId: sectionId,
+              label: labelVal,
+              src: finalSrc,
+              width: widthVal,
+              x: 40,
+              y: 60,
+              zIndex: 25
+            };
+            canvaElementsData.push(newEl);
+            saveCanvaElements();
+            renderCanvaElementsOnPage();
+            renderCanvaAdminList();
+
+            document.getElementById('canva-label-input').value = '';
+            document.getElementById('canva-url-input').value = '';
+            if (canvaFileInput) canvaFileInput.value = '';
+
+            // Langsung gulir ke section target dan aktifkan mode geser
+            if (customizerModal) customizerModal.classList.add('hidden');
+            setDragMode(true);
+            const targetSec = document.getElementById(sectionId);
+            if (targetSec) targetSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('Elemen dipasang! Silakan geser posisinya.');
+          }
+
+          if (fileObj) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              commitNewCanvaElement(ev.target.result);
+            };
+            reader.readAsDataURL(fileObj);
+          } else if (urlVal) {
+            commitNewCanvaElement(normalizeImageUrl(urlVal));
+          } else {
+            showToast('Masukkan link gambar PNG atau pilih file dari perangkat!');
+          }
+        });
+      }
+
+      // Kontrol Mode Geser (Drag & Drop) Elemen Canva
+      const toggleDragModeBtn = document.getElementById('toggle-drag-mode-btn');
+      const dragModeToolbar = document.getElementById('drag-mode-toolbar');
+      const exitDragModeBtn = document.getElementById('exit-drag-mode-btn');
+
+      function setDragMode(active) {
+        if (active) {
+          document.body.classList.add('canva-drag-mode');
+          if (dragModeToolbar) dragModeToolbar.classList.remove('hidden');
+          if (customizerModal) customizerModal.classList.add('hidden');
+        } else {
+          document.body.classList.remove('canva-drag-mode');
+          if (dragModeToolbar) dragModeToolbar.classList.add('hidden');
+        }
+      }
+
+      if (toggleDragModeBtn) {
+        toggleDragModeBtn.addEventListener('click', () => {
+          if (canvaElementsData.length === 0) {
+            showToast('Tambahkan elemen Canva terlebih dahulu.');
+            return;
+          }
+          setDragMode(true);
+        });
+      }
+
+      if (exitDragModeBtn) {
+        exitDragModeBtn.addEventListener('click', () => {
+          setDragMode(false);
+          saveCanvaElements();
+          showToast('Posisi elemen Canva berhasil disimpan!');
+        });
+      }
+
+      renderCanvaElementsOnPage();
+      renderCanvaAdminList();
+
+      /* ------------------------------------------------------------------------
+         0D. EFEK 3D TILT INTERAKTIF LEMBUT (SLOW LUXURY RESPONSE)
+         ------------------------------------------------------------------------ */
+      const tiltCards = document.querySelectorAll('.tilt-3d-card');
+      tiltCards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg) translateZ(6px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         1. PERSONALISASI NAMA TAMU DARI PARAMETER URL (?to=Nama+Tamu)
+         ------------------------------------------------------------------------ */
+      const guestParam = urlParams.get('to');
+      const guestDisplay = document.getElementById('guest-name-display');
+      const wishNameInput = document.getElementById('wish-name');
+
+      if (guestParam && guestParam.trim() !== '') {
+        const cleanGuest = guestParam.trim();
+        if (guestDisplay) guestDisplay.textContent = cleanGuest;
+        if (wishNameInput) wishNameInput.value = cleanGuest;
+      }
+
+      /* ------------------------------------------------------------------------
+         2. MUSIK LATAR INSTRUMENTAL ROMANTIS (WEB AUDIO API)
+         ------------------------------------------------------------------------ */
+      let audioCtx = null;
+      let isPlaying = false;
+      let melodyInterval = null;
+
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const musicIconOn = document.getElementById('music-icon-on');
+      const musicIconOff = document.getElementById('music-icon-off');
+
+      function updateMusicIcons() {
+        if (!musicIconOn || !musicIconOff) return;
+        if (isPlaying) {
+          musicIconOn.classList.remove('hidden');
+          musicIconOff.classList.add('hidden');
+        } else {
+          musicIconOn.classList.add('hidden');
+          musicIconOff.classList.remove('hidden');
+        }
+      }
+
+      function playRomanticPianoNote(freq, duration = 2.6) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      }
+
+      function startRomanticMusic() {
+        if (isPlaying) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+          let step = 0;
+          playRomanticPianoNote(notes[step]);
+          melodyInterval = setInterval(() => {
+            step = (step + 1) % notes.length;
+            playRomanticPianoNote(notes[step]);
+          }, 1150);
+
+          isPlaying = true;
+          updateMusicIcons();
+        } catch (err) {
+          console.warn('Audio playback diblokir browser:', err);
+        }
+      }
+
+      function stopRomanticMusic() {
+        isPlaying = false;
+        if (melodyInterval) {
+          clearInterval(melodyInterval);
+          melodyInterval = null;
+        }
+        updateMusicIcons();
+      }
+
+      if (musicBtn) {
+        musicBtn.addEventListener('click', () => {
+          if (isPlaying) {
+            stopRomanticMusic();
+          } else {
+            startRomanticMusic();
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         3. INTERAKTIVITAS BUKA AMPLOP COVER & SCROLL KE SECTION 2
+         ------------------------------------------------------------------------ */
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const openInvitationBtn = document.getElementById('open-invitation-btn');
+      const sectionVerse = document.getElementById('section-verse');
+      const verseEnvelopeStage = document.getElementById('verse-envelope-stage');
+
+      function handleOpenInvitation() {
+        if (envelopeTrigger) envelopeTrigger.classList.add('opened');
+        startRomanticMusic();
+        setTimeout(() => {
+          if (sectionVerse) {
+            sectionVerse.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (verseEnvelopeStage) {
+            verseEnvelopeStage.classList.add('is-animated');
+          }
+        }, 650);
+      }
+
+      if (envelopeTrigger) {
+        envelopeTrigger.addEventListener('click', handleOpenInvitation);
+        envelopeTrigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleOpenInvitation();
+          }
+        });
+      }
+
+      if (openInvitationBtn) {
+        openInvitationBtn.addEventListener('click', handleOpenInvitation);
+      }
+
+      /* ------------------------------------------------------------------------
+         4. LIVE COUNTDOWN TIMER MENUJU 21 AGUSTUS 2027 PUKUL 08:00 WIB
+         ------------------------------------------------------------------------ */
+      const targetWeddingTime = new Date('2027-08-21T08:00:00+07:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetWeddingTime - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        if (cdDays) cdDays.textContent = String(days).padStart(3, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+        if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ------------------------------------------------------------------------
+         5. PENGIRIMAN KADO: SALIN ALAMAT, DRAWER WISHLIST & CRUD PRODUK ADMIN
+         ------------------------------------------------------------------------ */
+      document.querySelectorAll('.copy-trigger-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy-text') || '';
+          copyTextFallback(textToCopy, 'Alamat pengiriman kado berhasil disalin!');
+        });
+      });
+
+      const toggleWishlistCardBtn = document.getElementById('toggle-wishlist-card-btn');
+      const wishlistDrawerPanel = document.getElementById('wishlist-drawer-panel');
+      const wishlistChevronIcon = document.getElementById('wishlist-chevron-icon');
+
+      if (toggleWishlistCardBtn && wishlistDrawerPanel) {
+        toggleWishlistCardBtn.addEventListener('click', () => {
+          const isHidden = wishlistDrawerPanel.classList.contains('hidden');
+          if (isHidden) {
+            wishlistDrawerPanel.classList.remove('hidden');
+            toggleWishlistCardBtn.setAttribute('aria-expanded', 'true');
+            if (wishlistChevronIcon) wishlistChevronIcon.style.transform = 'rotate(180deg)';
+          } else {
+            wishlistDrawerPanel.classList.add('hidden');
+            toggleWishlistCardBtn.setAttribute('aria-expanded', 'false');
+            if (wishlistChevronIcon) wishlistChevronIcon.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+
+      // Simpan & Pulihkan Daftar & Status Produk Kado (CRUD Admin + Checkout Tamu)
+      const GIFTS_LIST_KEY = 'gilang_sinta_custom_gifts_v1';
+      const WISHLIST_STORAGE_KEY = 'gilang_sinta_wishlist_reserved_v1';
+
+      const defaultGiftsList = [
+        {
+          id: 'wish-1',
+          category: 'Peralatan Makan',
+          price: '± Rp 250rb',
+          name: 'Set Piring & Mangkok Keramik',
+          url: 'https://shopee.co.id/search?keyword=set%20piring%20keramik%20aesthetic'
+        },
+        {
+          id: 'wish-2',
+          category: 'Kamar Tidur',
+          price: '± Rp 380rb',
+          name: 'Bedcover & Sprei Katun Jepang',
+          url: 'https://shopee.co.id/search?keyword=bedcover%20sprei%20katun%20jepang%20180x200'
+        },
+        {
+          id: 'wish-3',
+          category: 'Elektronik Dapur',
+          price: '± Rp 450rb',
+          name: 'Smart Rice Cooker & Air Fryer',
+          url: 'https://shopee.co.id/search?keyword=smart%20rice%20cooker%20low%20carbo%20digital'
+        },
+        {
+          id: 'wish-4',
+          category: 'Perlengkapan Mandi',
+          price: '± Rp 190rb',
+          name: 'Gift Box Handuk Couple Premium',
+          url: 'https://shopee.co.id/search?keyword=gift%20box%20handuk%20couple%20wedding'
+        }
+      ];
+
+      let giftsListData = [];
+      try {
+        const savedGifts = localStorage.getItem(GIFTS_LIST_KEY);
+        if (savedGifts) {
+          const parsed = JSON.parse(savedGifts);
+          if (Array.isArray(parsed) && parsed.length > 0) giftsListData = parsed;
+        }
+      } catch (e) {
+        console.warn('Gagal memuat daftar kado:', e);
+      }
+      if (giftsListData.length === 0) {
+        giftsListData = [...defaultGiftsList];
+      }
+
+      let reservedItemsMap = {};
+      try {
+        const savedWishlist = localStorage.getItem(WISHLIST_STORAGE_KEY);
+        if (savedWishlist) reservedItemsMap = JSON.parse(savedWishlist) || {};
+      } catch (e) {
+        console.warn('Gagal memuat status wishlist:', e);
+      }
+
+      function saveGiftsListData() {
+        try {
+          localStorage.setItem(GIFTS_LIST_KEY, JSON.stringify(giftsListData));
+        } catch (e) {
+          console.warn('Gagal menyimpan daftar kado:', e);
+        }
+      }
+
+      function renderGiftsAndAdmin() {
+        const subtitleEl = document.getElementById('wishlist-count-subtitle');
+        if (subtitleEl) {
+          subtitleEl.textContent = `Ketuk untuk lihat ${giftsListData.length} pilihan & link Shopee`;
+        }
+
+        // 1. Render Daftar Kado di Halaman Utama (Tamu)
+        if (wishlistDrawerPanel) {
+          wishlistDrawerPanel.innerHTML = giftsListData
+            .map((item, idx) => {
+              const isReserved = Boolean(reservedItemsMap[item.id]);
+              const iconBg = idx % 2 === 0 ? 'bg-[#14331E] text-[#D4C446]' : 'bg-[#660F14] text-[#FAF8F5]';
+              return `
+                <div class="rounded-xl bg-white/85 border border-[#2C1E16]/15 p-3 flex items-center gap-2.5 shadow-xs ${isReserved ? 'opacity-65' : ''}">
+                  <div class="w-11 h-11 rounded-lg ${iconBg} flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <span class="block text-[9px] font-semibold uppercase tracking-wider text-[#660F14]">
+                      ${escapeHtml(item.category)} • ${escapeHtml(item.price)}
+                    </span>
+                    <h4 class="text-[11.5px] font-bold text-[#2C1E16] truncate">${escapeHtml(item.name)}</h4>
+                    <div class="flex items-center gap-1.5 mt-1.5">
+                      ${
+                        isReserved
+                          ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-semibold inline-flex items-center gap-1 bg-gray-300 text-gray-500 border border-gray-300 pointer-events-none cursor-not-allowed">Shopee ↗</span>`
+                          : `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-shopee-3d px-2.5 py-1 rounded-full text-[10px] font-semibold inline-flex items-center gap-1"><span>Shopee</span><span>↗</span></a>`
+                      }
+                      <button
+                        type="button"
+                        ${isReserved ? 'disabled' : ''}
+                        class="wishlist-reserve-btn px-2 py-1 rounded-full border text-[9.5px] font-semibold transition-colors ${
+                          isReserved
+                            ? 'bg-gray-200 text-gray-400 border-gray-300 cursor-not-allowed pointer-events-none'
+                            : 'border-[#14331E]/40 text-[#14331E] hover:bg-[#14331E]/10'
+                        }"
+                        data-item-id="${escapeHtml(item.id)}"
+                      >
+                        ${isReserved ? '✓ Sudah Di-checkout' : 'Tersedia'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          wishlistDrawerPanel.querySelectorAll('.wishlist-reserve-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const itemId = btn.getAttribute('data-item-id');
+              if (!itemId || reservedItemsMap[itemId]) return;
+              reservedItemsMap[itemId] = true;
+              try {
+                localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(reservedItemsMap));
+              } catch (e) {}
+              renderGiftsAndAdmin();
+              showToast('Terima kasih! Kado telah di-checkout dan terkunci.');
+            });
+          });
+        }
+
+        // 2. Render Daftar Kado di Tab Admin (Edit Harga/Link, Reset Checkout, Hapus)
+        const adminGiftsListEl = document.getElementById('admin-gifts-list');
+        if (adminGiftsListEl) {
+          adminGiftsListEl.innerHTML = giftsListData
+            .map((item) => {
+              const isReserved = Boolean(reservedItemsMap[item.id]);
+              return `
+                <div class="p-2.5 rounded-xl bg-black/40 border border-white/15 space-y-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-[11px] font-bold text-white truncate">${escapeHtml(item.name)}</p>
+                      <p class="text-[10px] text-[#D4C446]">${escapeHtml(item.category)} • ${escapeHtml(item.price)}</p>
+                    </div>
+                    <span class="text-[9px] px-2 py-0.5 rounded-full ${isReserved ? 'bg-gray-600 text-gray-200' : 'bg-[#1E7E34] text-white'}">
+                      ${isReserved ? 'Di-checkout' : 'Tersedia'}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <button type="button" data-admin-edit-gift="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-full bg-white/15 text-[9.5px] text-white hover:bg-white/25">
+                      ✏️ Edit Harga/Link
+                    </button>
+                    ${
+                      isReserved
+                        ? `<button type="button" data-admin-unlock-gift="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-full bg-[#D4C446]/20 text-[9.5px] text-[#D4C446]">🔓 Buka Kunci</button>`
+                        : ''
+                    }
+                    <button type="button" data-admin-del-gift="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-full bg-[#83161E] text-[9.5px] text-white ml-auto">
+                      🗑 Hapus
+                    </button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+
+          adminGiftsListEl.querySelectorAll('[data-admin-edit-gift]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-admin-edit-gift');
+              const found = giftsListData.find((g) => g.id === id);
+              if (!found) return;
+              document.getElementById('gift-form-title').textContent = '✏️ Edit Produk Kado';
+              document.getElementById('edit-gift-id').value = found.id;
+              document.getElementById('gift-cat-input').value = found.category;
+              document.getElementById('gift-price-input').value = found.price;
+              document.getElementById('gift-name-input').value = found.name;
+              document.getElementById('gift-url-input').value = found.url;
+              document.getElementById('cancel-edit-gift-btn').classList.remove('hidden');
+            });
+          });
+
+          adminGiftsListEl.querySelectorAll('[data-admin-unlock-gift]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-admin-unlock-gift');
+              delete reservedItemsMap[id];
+              localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(reservedItemsMap));
+              renderGiftsAndAdmin();
+              showToast('Status kado dibuka kembali.');
+            });
+          });
+
+          adminGiftsListEl.querySelectorAll('[data-admin-del-gift]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-admin-del-gift');
+              giftsListData = giftsListData.filter((g) => g.id !== id);
+              saveGiftsListData();
+              renderGiftsAndAdmin();
+              showToast('Produk kado berhasil dihapus.');
+            });
+          });
+        }
+      }
+
+      // Form Tambah / Simpan Edit Produk Kado
+      const saveGiftItemBtn = document.getElementById('save-gift-item-btn');
+      const cancelEditGiftBtn = document.getElementById('cancel-edit-gift-btn');
+
+      function resetGiftForm() {
+        document.getElementById('gift-form-title').textContent = '+ Tambah Produk Kado Baru';
+        document.getElementById('edit-gift-id').value = '';
+        document.getElementById('gift-cat-input').value = '';
+        document.getElementById('gift-price-input').value = '';
+        document.getElementById('gift-name-input').value = '';
+        document.getElementById('gift-url-input').value = '';
+        if (cancelEditGiftBtn) cancelEditGiftBtn.classList.add('hidden');
+      }
+
+      if (cancelEditGiftBtn) {
+        cancelEditGiftBtn.addEventListener('click', resetGiftForm);
+      }
+
+      if (saveGiftItemBtn) {
+        saveGiftItemBtn.addEventListener('click', () => {
+          const editId = document.getElementById('edit-gift-id').value;
+          const catVal = document.getElementById('gift-cat-input').value.trim() || 'Kado Pernikahan';
+          const priceVal = document.getElementById('gift-price-input').value.trim() || '± Rp 200rb';
+          const nameVal = document.getElementById('gift-name-input').value.trim();
+          const urlVal = document.getElementById('gift-url-input').value.trim() || 'https://shopee.co.id';
+
+          if (!nameVal) {
+            showToast('Nama produk wajib diisi!');
+            return;
+          }
+
+          if (editId) {
+            const idx = giftsListData.findIndex((g) => g.id === editId);
+            if (idx !== -1) {
+              giftsListData[idx] = { ...giftsListData[idx], category: catVal, price: priceVal, name: nameVal, url: urlVal };
+            }
+            showToast('Perubahan produk & harga disimpan!');
+          } else {
+            giftsListData.push({
+              id: 'wish-' + Date.now(),
+              category: catVal,
+              price: priceVal,
+              name: nameVal,
+              url: urlVal
+            });
+            showToast('Produk kado baru berhasil ditambahkan!');
+          }
+
+          saveGiftsListData();
+          resetGiftForm();
+          renderGiftsAndAdmin();
+        });
+      }
+
+      renderGiftsAndAdmin();
+
+      /* ------------------------------------------------------------------------
+         6. BUKU TAMU / PESAN & DOA RESTU (LOCALSTORAGE + LIVE RENDER)
+         ------------------------------------------------------------------------ */
+      const STORAGE_KEY = 'gilang_sinta_wedding_wishes_clean_v1';
+
+      function loadWishes() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {
+          console.warn('Gagal memuat localStorage:', e);
+        }
+        return [];
+      }
+
+      function saveWishes(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          console.warn('Gagal menyimpan localStorage:', e);
+        }
+      }
+
+      let wishesData = loadWishes();
+      const wishesListEl = document.getElementById('wishes-list');
+      const wishesCountBadge = document.getElementById('wishes-count-badge');
+      const wishesForm = document.getElementById('wishes-form');
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function renderWishes() {
+        if (!wishesListEl || !wishesCountBadge) return;
+        wishesCountBadge.textContent = `${wishesData.length} Ucapan`;
+        if (wishesData.length === 0) {
+          wishesListEl.innerHTML = `
+            <div class="rounded-2xl bg-[#092012]/65 border border-[#D4C446]/25 p-4 text-center backdrop-blur-xs">
+              <p class="text-[11.5px] text-[#FAF8F5]/75 italic">
+                Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu untuk Gilang &amp; Sinta.
+              </p>
+            </div>
+          `;
+          return;
+        }
+        wishesListEl.innerHTML = wishesData
+          .map((item) => {
+            const badgeStyle =
+              item.attendance === 'Hadir'
+                ? 'bg-[#14331E] text-[#D4C446] border-[#D4C446]/40'
+                : item.attendance === 'Masih Ragu'
+                ? 'bg-[#660F14] text-[#FAF8F5] border-white/25'
+                : 'bg-black/40 text-white/75 border-white/15';
+
+            return `
+              <div class="embossed-cream-card p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h4 class="text-xs font-bold text-[#2C1E16] truncate">${escapeHtml(item.name)}</h4>
+                  <span class="shrink-0 px-2 py-0.5 rounded-full text-[9.5px] font-semibold border ${badgeStyle}">
+                    ${escapeHtml(item.attendance)}
+                  </span>
+                </div>
+                <p class="text-[11.5px] leading-relaxed text-[#2C1E16]/90">
+                  ${escapeHtml(item.message)}
+                </p>
+                <p class="text-[9.5px] text-[#2C1E16]/55 mt-1.5">${escapeHtml(item.time)}</p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      renderWishes();
+
+      if (wishesForm) {
+        wishesForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('wish-name').value.trim();
+          const attendanceVal = document.getElementById('wish-attendance').value;
+          const messageVal = document.getElementById('wish-message').value.trim();
+
+          if (!nameVal || !messageVal) return;
+
+          wishesData.unshift({
+            name: nameVal,
+            attendance: attendanceVal,
+            message: messageVal,
+            time: 'Baru saja'
+          });
+
+          saveWishes(wishesData);
+          renderWishes();
+          document.getElementById('wish-message').value = '';
+          showToast('Terima kasih! Ucapan & doa restu Anda telah terkirim.');
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         7. ANIMASI SCROLL REVEAL & TRIGGER AMPLOP SECTION 2 (SLOW LUXURY OBSERVER)
+         ------------------------------------------------------------------------ */
+      const revealItems = document.querySelectorAll('.reveal-item');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+
+      if (verseEnvelopeStage) {
+        const verseEnvelopeObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !verseEnvelopeStage.classList.contains('is-animated')) {
+                verseEnvelopeStage.classList.add('is-animated');
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        verseEnvelopeObserver.observe(verseEnvelopeStage);
+      }
+
+      // Observer untuk Membuka Tirai Gorden Section Save the Date Secara Otomatis
+      const saveDateCurtain = document.getElementById('save-date-curtain');
+      if (saveDateCurtain) {
+        const curtainObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !saveDateCurtain.classList.contains('curtain-opened')) {
+                saveDateCurtain.classList.add('curtain-opened');
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        curtainObserver.observe(saveDateCurtain);
+      }
+
+      /* ------------------------------------------------------------------------
+         8. HELPER TOAST NON-BLOCKING & CLIPBOARD ALAMAT
+         ------------------------------------------------------------------------ */
+      const toastBox = document.getElementById('toast-box');
+
+      function showToast(msg) {
+        if (!toastBox) return;
+        toastBox.textContent = msg;
+        toastBox.classList.remove('opacity-0');
+        setTimeout(() => {
+          toastBox.classList.add('opacity-0');
+        }, 2800);
+      }
+
+      function copyTextFallback(text, successMsg) {
+        try {
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = text;
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.opacity = '0';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempTextarea);
+          showToast(successMsg);
+          return true;
+        } catch (err) {
+          showToast('Gagal menyalin teks.');
+          return false;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
